@@ -259,6 +259,8 @@ details.more2 .f{margin-top:4px}
 .revs h4{font:700 16px/1.2 Montserrat,sans-serif;margin:18px 0 8px;border-bottom:2px solid var(--black);padding-bottom:4px}
 .cmadd{align-items:flex-end}.cmadd textarea{flex:1;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:10px;min-height:64px;resize:vertical;color:var(--ink);font-weight:500}
 .cmadd .mini{height:44px}
+.openlink{display:inline-flex;align-items:center;align-self:flex-start;height:40px;padding:0 14px;margin-top:4px;border-radius:10px;background:var(--black);color:#fff!important;font-weight:700;text-decoration:none}
+.ev a{color:inherit;font-weight:700;font-size:11.5px;text-decoration:underline}
 .cmts{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}
 .cm{padding:8px 10px;background:var(--bg);border-radius:10px;margin-bottom:6px}
 .cm b{font-size:13px}.cm time{font-size:12px;color:var(--mute);margin-left:6px}
@@ -429,7 +431,7 @@ details.more2 .f{margin-top:4px}
    <div class="fl w">Platforme<div class="plats" id="fPlats"></div></div>
    <label>Zadužen<input id="fWho" maxlength="60" placeholder="Ime" list="whoList"></label>
    <label>Lokacija<input id="fPlace" maxlength="80" placeholder="Teren, dvorana…"></label>
-   <label class="w">Link (referenca)<input type="text" inputmode="url" id="fLink" maxlength="600" placeholder="https://…"></label>
+   <label class="w">Link (referenca)<input type="text" inputmode="url" id="fLink" maxlength="600" placeholder="https://…"><a id="fLinkOpen" class="openlink hide" target="_blank" rel="noopener noreferrer">Otvori video ↗</a></label>
    <div class="fl w" id="fMediaW">Videi i slike
     <div class="media" id="fMedia"></div>
     <label class="upl" id="fUpl">+ Dodaj video ili sliku<input type="file" id="fFile" accept="video/*,image/*" multiple></label>
@@ -690,7 +692,7 @@ function renderTimeline(list){
  if(sel===TODAY){const n=new Date(),nm=n.getHours()*60+n.getMinutes();if(nm>=H0*60)h+=`<div class="nowl" style="top:${(nm-H0*60)/60*HH}px"></div>`}
  h+=`<div class="evs" id="evs" data-h0="${H0}">`;
  for(const e of ev){const top=(e.st-H0*60)/60*HH,ht=Math.max((e.en-e.st)/60*HH-2,24),w=100/e.n;
-  h+=`<div class="ev${e.i.status==='Objavljeno'?' done':''}" data-ev="${esc(e.i.id)}" role="button" tabindex="0" style="${style(e.i)};top:${top}px;height:${ht}px;left:calc(${e.c*w}% + 1px);width:calc(${w}% - 3px)" title="${esc(e.i.title)}"><b>${esc(e.i.title)}</b>${ht>34?`<span>${fromMin(e.st)} – ${fromMin(e.en)}${e.i.place&&ht>50?' · '+esc(e.i.place):''}</span>`:''}</div>`}
+  h+=`<div class="ev${e.i.status==='Objavljeno'?' done':''}" data-ev="${esc(e.i.id)}" role="button" tabindex="0" style="${style(e.i)};top:${top}px;height:${ht}px;left:calc(${e.c*w}% + 1px);width:calc(${w}% - 3px)" title="${esc(e.i.title)}"><b>${esc(e.i.title)}</b>${ht>34?`<span>${fromMin(e.st)} – ${fromMin(e.en)}${e.i.place&&ht>50?' · '+esc(e.i.place):''}</span>`:''}${e.i.link&&ht>50?` <a href="${esc(e.i.link)}" target="_blank" rel="noopener noreferrer">Video ↗</a>`:''}</div>`}
  h+=`</div></div></div>`;
  h+=`<p class="tlh">${list.length?'':'Za ovaj dan nema stavki. '}${canWrite&&sel>=START?'Dodirni prazno mjesto na satnici za novu stavku u to vrijeme.':''}</p>`;
  $('#dlist').innerHTML=h;
@@ -810,6 +812,7 @@ function render(){
 function shift(n){let [y,m]=ym;m+=n;if(m<0){m=11;y--}if(m>11){m=0;y++}if(y<2026||(y===2026&&m<11))return;ym=[y,m];render()}
 
 /* form */
+function updLink(){const u=safeUrl($('#fLink').value),a=$('#fLinkOpen');a.classList.toggle('hide',!u);if(u)a.href=u}
 function updPrev(){const p=$('#fPrev');p.textContent=$('#fTitle').value.trim()||'Ovako će izgledati naslov';p.style.background=CATS[fCat].c;p.style.color=fColor||CATS[fCat].t}
 function renderChk(){
  $('#fChk').innerHTML=fCheck.map((c,ix)=>`<div class="cli${c.d?' d':''}"><input type="checkbox" data-ci="${ix}" ${c.d?'checked':''} ${canWrite?'':'disabled'} aria-label="Gotovo"><span>${esc(c.t)}</span>${canWrite?`<button type="button" class="x" data-cx="${ix}" aria-label="Ukloni">×</button>`:''}</div>`).join('');
@@ -866,7 +869,7 @@ async function openForm(it,date,focusDate,preset){
  $('#fDup').classList.toggle('hide',!it||!canWrite);
  $('#fSave').classList.toggle('hide',!canWrite);
  for(const el of f.elements)if(el.tagName!=='BUTTON'&&el.tagName!=='DETAILS')el.disabled=!canWrite;
- renderChk();renderMedia();updPrev();revPending=null;$('#fRevLink').value='';$('#fRevNote').value='';$('#fRevFb').value='';$('#fRevErr').textContent='';$('#fRevFileN').textContent='';renderReview();
+ renderChk();renderMedia();updPrev();updLink();revPending=null;$('#fRevLink').value='';$('#fRevNote').value='';$('#fRevFb').value='';$('#fRevErr').textContent='';$('#fRevFileN').textContent='';renderReview();
  if(cmUnsub){cmUnsub();cmUnsub=null}
  $('#fCmts').classList.toggle('hide',!it||!col);
  if(it&&col){
@@ -906,6 +909,7 @@ $('#fCats').addEventListener('change',e=>{fCat=e.target.value;updPrev()});
 $('#fCols').addEventListener('change',e=>{if(e.target.name==='tc'){fColor=e.target.value;updPrev()}});
 $('#fCustom').addEventListener('input',e=>{fColor=e.target.value;for(const r of document.querySelectorAll('input[name=tc]'))r.checked=false;updPrev()});
 $('#fTitle').addEventListener('input',updPrev);
+$('#fLink').addEventListener('input',updLink);
 let lastStart='';$('#fTime').addEventListener('focus',()=>{lastStart=$('#fTime').value});
 $('#fTime').addEventListener('change',()=>{const t=$('#fTime').value,en=$('#fEnd').value;if(!t)return;
  const dur=lastStart&&en?toMin(en)-toMin(lastStart):60;$('#fEnd').value=fromMin(Math.min(toMin(t)+(dur>0?dur:60),1439));lastStart=t});
@@ -975,6 +979,9 @@ $('#form').addEventListener('submit',async e=>{
  if(data.end&&data.end<=data.time){$('#ferr').textContent='Kraj mora biti nakon početka.';return}
  if(raw&&!data.link){$('#ferr').textContent='Link nije ispravan.';return}
  if(data.date&&(!okDate(data.date)||data.date<START)){$('#ferr').textContent='Datum mora biti od 4. 12. 2026. nadalje.';return}
+ {const rr=$('#fRevLink').value.trim(),rl=safeUrl(rr);
+  if(rr&&!rl){$('#ferr').textContent='Link montaže nije ispravan.';return}
+  if(rl||revPending){const vz=data.verz.map(v=>({...v}));vz.push({v:(vz.length?vz[vz.length-1].v:0)+1,link:rl,media:revPending||null,note:$('#fRevNote').value.trim(),by:myId,at:Date.now(),state:'ceka',fb:'',fbBy:null,fbAt:0});data.verz=vz;if(['Ideja','Moramo snimiti','Snimljeno'].includes(data.status))data.status='Editirano'}}
  const rep=editing||!data.date?0:+$('#fRep').value;
  const btn=$('#fSave');btn.disabled=true;btn.textContent='Spremam…';
  try{
@@ -1107,6 +1114,7 @@ for(const id of ['#listBody','#icards','#tileList'])$(id).addEventListener('clic
 $('#tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;selTile=selTile===b.dataset.s?null:b.dataset.s;renderTiles()});
 $('#revBody').addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(!c)return;const it=items.find(i=>i.id===c.dataset.id);if(it){openForm(it);setTimeout(()=>$('#fRev').scrollIntoView({block:'start',behavior:'smooth'}),80)}});
 $('#dlist').addEventListener('click',e=>{
+ if(e.target.closest('a'))return;
  const v=e.target.closest('[data-ev]');if(v){const it=items.find(i=>i.id===v.dataset.ev);if(it)openForm(it);return}
  const evs=e.target.closest('#evs');if(!evs||!canWrite||sel<START)return;
  const y=e.clientY-evs.getBoundingClientRect().top,m=Math.min(1425,Number(evs.dataset.h0)*60+Math.floor(y/HH*60/15)*15);

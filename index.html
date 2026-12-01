@@ -262,7 +262,11 @@ details.more2 .f{margin-top:4px}
 .refs{display:grid;gap:8px}
 .refrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px;align-items:center}
 .refrow .refn{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
-.refrow .openlink{margin:0;height:44px}
+.refrow .lurls{display:grid;gap:8px}
+.lurow{display:flex;gap:6px;align-items:center}
+.lurow .inp{flex:1}
+.lurow .x{width:40px;height:44px}
+.openlink{margin:0;height:44px}
 .refrow .x{width:40px;height:44px}
 .addref{align-self:flex-start;height:40px;margin-top:4px}
 @media(max-width:600px){.refrow{grid-template-columns:minmax(0,1fr) auto auto}.refrow .refn{grid-column:1/-1}}
@@ -378,12 +382,13 @@ details.more2 .f{margin-top:4px}
    <p class="hd" id="dhol"></p>
    <div id="dlist"></div>
    <div class="links">
-    <h4>Linkovi za ovaj dan</h4>
+    <h4>Veo kamera linkovi za ovaj dan</h4>
     <div id="llist"></div>
     <form class="lf" id="lform" autocomplete="off">
-     <input class="inp" type="text" inputmode="url" id="lUrl" placeholder="Zalijepi link videa (YouTube, Instagram, TikTok…)" maxlength="600">
+     <div class="lurls" id="lUrls"></div>
+     <button type="button" class="mini addref" id="lUrlAdd">+ Dodaj još jedan link</button>
      <input class="inp" type="text" id="lNote" placeholder="Bilješka (npr. ovo snimamo s U12)" maxlength="200">
-     <div class="lrow"><label class="chk"><input type="checkbox" id="lFilm" checked> Moramo snimiti</label><button class="pk" type="submit">Dodaj link</button></div>
+     <div class="lrow"><label class="chk"><input type="checkbox" id="lFilm" checked> Moramo snimiti</label><button class="pk" type="submit">Spremi linkove</button></div>
      <p class="err" id="lerr"></p>
     </form>
    </div>
@@ -1037,13 +1042,31 @@ $('#fCancel').addEventListener('click',closeForm);
 $('#scrim').addEventListener('click',e=>{if(e.target.id==='scrim')closeForm()});
 
 /* links */
+let lUrls=[''];
+function renderLUrls(){
+ const box=$('#lUrls');box.innerHTML='';
+ lUrls.forEach((v,ix)=>{
+  const row=document.createElement('div');row.className='lurow';
+  const inp=document.createElement('input');inp.className='inp';inp.type='text';inp.inputMode='url';inp.maxLength=600;inp.value=v;inp.dataset.li=ix;
+  inp.placeholder=ix?'Još jedan Veo link…':'Zalijepi Veo link (ili YouTube, Instagram, TikTok…)';
+  row.append(inp);
+  if(lUrls.length>1){const x=document.createElement('button');x.type='button';x.className='x';x.dataset.lx=ix;x.textContent='×';x.setAttribute('aria-label','Ukloni polje');row.append(x)}
+  box.append(row);
+ });
+}
+renderLUrls();
+$('#lUrls').addEventListener('input',e=>{const i=e.target.dataset.li;if(i!=null)lUrls[+i]=e.target.value});
+$('#lUrls').addEventListener('click',e=>{const x=e.target.closest('[data-lx]');if(!x)return;lUrls.splice(+x.dataset.lx,1);if(!lUrls.length)lUrls=[''];renderLUrls()});
+$('#lUrlAdd').addEventListener('click',()=>{if(lUrls.length>=20)return;lUrls.push('');renderLUrls();const ins=$('#lUrls').querySelectorAll('input');ins[ins.length-1].focus()});
 $('#lform').addEventListener('submit',async e=>{
  e.preventDefault();if(!lcol||!canWrite)return;
- const url=safeUrl($('#lUrl').value);
- if(!url){$('#lerr').textContent='Zalijepi ispravan link.';return}
+ const raw=lUrls.map(v=>v.trim()).filter(Boolean),urls=raw.map(safeUrl).filter(Boolean);
+ if(!raw.length){$('#lerr').textContent='Zalijepi barem jedan link.';return}
+ if(urls.length!==raw.length){$('#lerr').textContent='Jedan od linkova nije ispravan.';return}
  $('#lerr').textContent='';
- try{await lcol.doc().set({date:sel,url,note:$('#lNote').value.trim(),film:$('#lFilm').checked,done:false,at:Date.now(),addedBy:myId});
-  $('#lUrl').value='';$('#lNote').value='';$('#lFilm').checked=true}
+ const note=$('#lNote').value.trim(),film=$('#lFilm').checked,t=Date.now();
+ try{for(let k=0;k<urls.length;k++)await lcol.doc().set({date:sel,url:urls[k],note,film,done:false,at:t+k,addedBy:myId});
+  lUrls=[''];renderLUrls();$('#lNote').value='';$('#lFilm').checked=true}
  catch(err){$('#lerr').textContent=errText(err)}
 });
 $('#llist').addEventListener('click',async e=>{

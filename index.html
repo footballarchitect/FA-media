@@ -497,17 +497,17 @@ details.more2 .f{margin-top:4px}
  <img src="logo.png" alt="Football Architect logo">
  <h2>Football Architect <span>media</span></h2>
  <div id="aLoad" class="pane"><p style="text-align:center">Učitavanje…</p></div>
- <form id="aLogin" class="hide" autocomplete="on">
-  <label>E-mail<input type="email" id="lgEmail" autocomplete="username" required></label>
-  <label>Lozinka<input type="password" id="lgPass" autocomplete="current-password" required></label>
+ <form id="aLogin" class="hide" autocomplete="on" method="post" action="#">
+  <label>E-mail<input type="email" id="lgEmail" name="email" autocomplete="username" autocapitalize="none" required></label>
+  <label>Lozinka<input type="password" id="lgPass" name="password" autocomplete="current-password" required></label>
   <button class="pk" type="submit">Prijava</button>
   <button class="lnk" type="button" data-go="aReg">Nemaš račun? Registriraj se</button>
   <button class="lnk w" type="button" id="forgot">Zaboravljena lozinka</button>
  </form>
- <form id="aReg" class="hide" autocomplete="on">
+ <form id="aReg" class="hide" autocomplete="on" method="post" action="#">
   <label>Ime i prezime<input id="rgName" maxlength="60" autocomplete="name" required></label>
-  <label>E-mail<input type="email" id="rgEmail" autocomplete="username" required></label>
-  <label>Lozinka (najmanje 6 znakova)<input type="password" id="rgPass" autocomplete="new-password" minlength="6" required></label>
+  <label>E-mail<input type="email" id="rgEmail" name="email" autocomplete="username" autocapitalize="none" required></label>
+  <label>Lozinka (najmanje 6 znakova)<input type="password" id="rgPass" name="new-password" autocomplete="new-password" minlength="6" required></label>
   <button class="pk" type="submit">Registracija</button>
   <button class="lnk" type="button" data-go="aLogin">Već imaš račun? Prijavi se</button>
  </form>
@@ -1132,6 +1132,7 @@ if(!fbOk){showAuth('aSetup');setLive(false,'Nije povezano')}
 else{
  firebase.initializeApp(CFG.firebase);
  const auth=firebase.auth();auth.languageCode='hr';
+ try{auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{})}catch(e){}
  const fdb=firebase.firestore();
  try{fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
  let st=null;try{if(CFG.storage)st=firebase.storage()}catch(e){st=null}

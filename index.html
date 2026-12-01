@@ -45,7 +45,7 @@ button{cursor:pointer}
 .seg button{flex:none;border:0;background:transparent;color:#fff;height:38px;padding:0 13px;border-radius:9px;font-weight:600}
 .seg button[aria-pressed=true]{background:#fff;color:#000}
 .seg b{background:var(--pink);color:#fff;border-radius:99px;font-size:11px;padding:0 6px;margin-left:4px}
-.add{height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--pink);color:#fff;font-weight:700}
+.add{height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--pink);color:#fff;font-weight:700;white-space:nowrap;flex:none}
 .add:disabled{opacity:.4}
 main{padding:18px max(4vw,14px) 40px}
 .msg{background:var(--pinkSoft);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-weight:500}
@@ -651,14 +651,14 @@ function renderWeek(){
  const [from,to]=weekRange();
  $('#wRange').textContent=`${fmtShort(from)} – ${fmtShort(to)}`;
  $('#wkT').textContent='Obaveze snimanja '+({0:'ovaj tjedan',1:'sljedeći tjedan','-1':'prošli tjedan'}[weekOff]||'u tjednu');
- const ents=items.filter(i=>i.cat==='snimanje'&&i.date>=from&&i.date<=to);
+ const ents=items.filter(i=>i.date>=from&&i.date<=to&&(i.cat==='snimanje'||i.status==='Moramo snimiti'||i.status==='Snimljeno'));
  const lks=links.filter(l=>l.film&&l.date>=from&&l.date<=to);
  const rows=[...ents.map(i=>({k:'e',id:i.id,date:i.date+(i.time||'99'),done:isDone(i),late:!isDone(i)&&i.date<TODAY,html:`<span class="dd">${esc(fmtLong(i.date))}${i.time?' · '+esc(i.time)+(i.end?'–'+esc(i.end):''):''}</span><span class="dt">${esc(i.title)}</span>${i.place||i.who?`<span class="dd">${esc([i.place,i.who].filter(Boolean).join(' · '))}</span>`:''}${i.link?`<a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${esc(host(i.link))} ↗</a>`:''}`})),
   ...lks.map(l=>({k:'l',id:l.id,date:l.date+'99',done:l.done,late:!l.done&&l.date<TODAY,html:`<span class="dd">${esc(fmtLong(l.date))} · link</span><span class="dt">${esc(l.note||'Video za snimiti')}</span>${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(host(l.url))} ↗</a>`:''}`}))]
   .sort((a,b)=>a.date.localeCompare(b.date));
  const dn=rows.filter(r=>r.done).length;
  $('#wProg').innerHTML=rows.length?`<span>Snimljeno ${dn}/${rows.length}</span><span class="tr"><i style="width:${dn/rows.length*100}%"></i></span>`:'';
- $('#duties').innerHTML=rows.length?rows.map(r=>`<div class="duty${r.done?' done':''}${r.late?' late':''}"><input type="checkbox" data-k="${r.k}" data-id="${esc(r.id)}" ${r.done?'checked':''} ${canWrite?'':'disabled'} aria-label="Snimljeno"><div>${r.html}${r.late?'<span class="late-b">Kasni</span>':''}</div></div>`).join(''):`<p class="empty">Nema obaveza snimanja za ovaj tjedan. Dodaj stavku u kategoriji Snimanje ili link označen s „Moramo snimiti”.</p>`;
+ $('#duties').innerHTML=rows.length?rows.map(r=>`<div class="duty${r.done?' done':''}${r.late?' late':''}"><input type="checkbox" data-k="${r.k}" data-id="${esc(r.id)}" ${r.done?'checked':''} ${canWrite?'':'disabled'} aria-label="Snimljeno"><div>${r.html}${r.late?'<span class="late-b">Kasni</span>':''}</div></div>`).join(''):`<p class="empty">Nema obaveza snimanja za ovaj tjedan. Ovdje se prikazuje sve sa statusom „Moramo snimiti”, kategorija Snimanje i linkovi označeni za snimanje.</p>`;
 }
 
 function renderMonth(){

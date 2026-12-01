@@ -508,7 +508,7 @@ details.more2 .f{margin-top:4px}
 <div class="auth" id="auth"><div class="authbox">
  <img src="logo.png" alt="Football Architect logo">
  <h2>Football Architect <span>media</span></h2>
- <div id="aLoad" class="pane"><p style="text-align:center">Učitavanje…</p></div>
+ <div id="aLoad" class="pane"><p style="text-align:center">Učitavanje…</p><div id="aSlow" class="hide" style="display:grid;gap:10px"><p style="text-align:center">Učitavanje traje predugo.</p><button class="pk" type="button" id="aReload">Pokušaj ponovno</button></div></div>
  <form id="aLogin" class="hide" autocomplete="on" method="post" action="#">
   <label>E-mail<input type="email" id="lgEmail" name="email" autocomplete="username" autocapitalize="none" required></label>
   <label>Lozinka<input type="password" id="lgPass" name="password" autocomplete="current-password" required></label>
@@ -1169,7 +1169,6 @@ else{
  const auth=firebase.auth();auth.languageCode='hr';
  try{auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{})}catch(e){}
  const fdb=firebase.firestore();
- try{fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
  let st=null;try{if(CFG.storage)st=firebase.storage()}catch(e){st=null}
  const adminEmail=String(CFG.adminEmail||'').toLowerCase().trim();
  let unsubs=[],me=null,isAdmin=false,teamEmails=[],T=null;
@@ -1205,16 +1204,19 @@ else{
  const handle=async u=>{
   if(!u){me=null;stopData();showAuth('aLogin');$('#meName').textContent='';return}
   if(!u.emailVerified){$('#vEmail').textContent=u.email;showAuth('aVerify');return}
-  try{await u.getIdToken(true)}catch(e){}
+  try{await Promise.race([u.getIdToken(true),new Promise(r=>setTimeout(r,5000))])}catch(e){}
   me={uid:u.uid,email:(u.email||'').toLowerCase(),name:u.displayName||''};
   isAdmin=!!adminEmail&&me.email===adminEmail;
   myId=u.uid;canWrite=true;
   $('#meName').textContent=me.name||me.email;$('#teamBtn').classList.toggle('hide',!isAdmin);
-  try{await fdb.collection('korisnici').doc(u.uid).set({name:me.name||me.email.split('@')[0],email:me.email},{merge:true})}catch(e){}
+  fdb.collection('korisnici').doc(u.uid).set({name:me.name||me.email.split('@')[0],email:me.email},{merge:true}).catch(()=>{});
   hideAuth();startData();
  };
  showAuth('aLoad');
- auth.onAuthStateChanged(handle);
+ let authSeen=false;
+ setTimeout(()=>{if(!authSeen)$('#aSlow').classList.remove('hide')},8000);
+ $('#aReload').addEventListener('click',()=>location.reload());
+ auth.onAuthStateChanged(u=>{authSeen=true;handle(u)});
  $('#aLogin').addEventListener('submit',async e=>{e.preventDefault();try{await auth.signInWithEmailAndPassword($('#lgEmail').value.trim(),$('#lgPass').value)}catch(err){aErr(err)}});
  $('#aReg').addEventListener('submit',async e=>{e.preventDefault();
   try{const c=await auth.createUserWithEmailAndPassword($('#rgEmail').value.trim(),$('#rgPass').value);

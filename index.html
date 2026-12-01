@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FA media</title>
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FA media">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: brand-owned media planner for a football academy: clean, confident, team-facing
+   IDEA: the club's content board: black kit, white pitch lines, pink brand
+   PICTURE: the month board filled with solid category chips; ideas, pipeline and list as sister views
+   COLOUR/TYPE: black, white, brand pink #F94267; category colours only on chips; Montserrat + Barlow
+   LAYOUT: black header with logo and tabs, weekly duties, view, day sheet; stacks on phone */
+:root{color-scheme:light;--bg:#f4f4f4;--panel:#fff;--ink:#111;--mute:#666;--line:#e2e2e2;--pink:#F94267;--pinkSoft:#fde6eb;--black:#0a0a0a;--red:#c0392b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--black);color:#fff;padding:max(16px,env(safe-area-inset-top)) max(4vw,14px,env(safe-area-inset-right)) 16px max(4vw,14px,env(safe-area-inset-left));border-bottom:4px solid var(--pink)}
+.head{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.head img{height:72px;width:auto;flex:none}
+.head h1{font:800 clamp(24px,4vw,38px)/1.05 Montserrat,sans-serif;margin:0;text-wrap:balance}
+.head h1 span{color:var(--pink)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#bbb;margin-top:6px}
+.live i{width:8px;height:8px;border-radius:50%;background:#777}
+.live.on i{background:var(--pink);box-shadow:0 0 0 3px rgba(249,66,103,.3)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.nav{display:flex;align-items:center;gap:6px}
+.nav h2{font:700 22px/1 Montserrat,sans-serif;margin:0 6px;min-width:8.2em;text-align:center}
+.ib{width:44px;height:44px;border-radius:10px;border:1.5px solid #444;background:transparent;color:#fff;font-size:22px;line-height:1}
+.ib:disabled{opacity:.3;cursor:default}
+.ghost{height:44px;padding:0 14px;border-radius:10px;border:1.5px solid #444;background:transparent;color:#fff;font-weight:600}
+.seg{display:inline-flex;background:#222;border-radius:12px;padding:3px;overflow-x:auto;max-width:100%}
+.seg button{flex:none;border:0;background:transparent;color:#fff;height:38px;padding:0 13px;border-radius:9px;font-weight:600}
+.seg button[aria-pressed=true]{background:#fff;color:#000}
+.seg b{background:var(--pink);color:#fff;border-radius:99px;font-size:11px;padding:0 6px;margin-left:4px}
+.add{height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--pink);color:#fff;font-weight:700}
+.add:disabled{opacity:.4}
+main{padding:18px max(4vw,14px) 40px}
+.msg{background:var(--pinkSoft);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-weight:500}
+.msg:empty{display:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+h3{font:700 20px/1.15 Montserrat,sans-serif;margin:0}
+.stat{padding:16px;margin-bottom:16px}
+.stat header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.tile{border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:10px 10px 8px;text-align:left;display:flex;flex-direction:column;gap:1px;min-height:96px}
+.tile .tn{font:800 30px/1 Montserrat,sans-serif}
+.tile .tl2{font-weight:700;font-size:14.5px;line-height:1.2}
+.tile .th{font-size:12px;color:var(--mute);line-height:1.2}
+.tile .tx{font-size:11.5px;font-weight:700;color:var(--ink);border:1.5px solid currentColor;border-radius:99px;padding:0 7px;align-self:flex-start;margin-top:4px}
+.tile .step{font-size:11.5px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.tile[aria-pressed=true] .tx,.tile[aria-pressed=true] .step{color:#fff}
+.tile[aria-pressed=true]{background:var(--black);color:#fff;border-color:var(--black)}
+.tile[aria-pressed=true] .th{color:#ccc}
+.tlist{margin-top:12px}
+.tlist .icards .card{margin:0}
+.tarr{color:var(--mute);font-size:13px;font-weight:600;margin:8px 0 0}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.week{padding:16px;margin-bottom:16px;border-top:4px solid var(--black)}
+.week header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.wn{display:flex;align-items:center;gap:6px;color:var(--mute);font-weight:600;flex-wrap:wrap}
+.wb{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:20px}
+.wa{height:40px;padding:0 14px;border-radius:10px;border:0;background:#1faa53;color:#fff;font-weight:700}
+.prog{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);font-weight:600;margin-bottom:10px}
+.prog .tr{flex:1;max-width:280px;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog .tr i{display:block;height:100%;background:var(--pink)}
+.duties{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.duty{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px}
+.duty.done{opacity:.5}.duty.done .dt{text-decoration:line-through}
+.duty.late{border-color:var(--red)}
+.duty input{width:22px;height:22px;accent-color:var(--pink);flex:none;margin-top:2px}
+.duty>div>*{display:block}
+.dd{font-size:13px;color:var(--mute);font-weight:600}
+.dt{font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.duty a{color:var(--pink);font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.late-b{display:inline-block!important;background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:0 8px;margin-left:4px}
+.dd::first-letter,.day h3::first-letter,.agenda h4::first-letter{text-transform:uppercase}
+.bar2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.legend{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.lg{flex:none;height:36px;padding:0 12px 0 8px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.lg i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.lg[aria-pressed=true]{border-color:var(--black);background:var(--black);color:#fff}
+.sum{color:var(--mute);font-size:14px}.sum b{color:var(--ink)}
+.mix{display:flex;height:6px;border-radius:99px;overflow:hidden;margin:-4px 0 12px;background:var(--line)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+.board{overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dow{padding:8px;font-weight:700;font-size:13px;color:#fff;background:var(--black)}
+.cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;min-height:118px;padding:6px;display:flex;flex-direction:column;gap:3px;position:relative;cursor:pointer}
+.cell:nth-child(7n){border-right:0}
+.cell.pad{background:repeating-linear-gradient(135deg,#fff 0 6px,#eee 6px 7px);cursor:default}
+.cell.before{opacity:.35;cursor:default}
+.cell.hol{background:#fff8f9}
+.cell:not(.pad):not(.before):hover{background:#fafafa}
+.cell.sel{box-shadow:inset 0 0 0 2.5px var(--pink)}
+.cell.over{background:var(--pinkSoft)}
+.dn{font-weight:700;font-size:14px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%}
+.today .dn{background:var(--pink);color:#fff}
+.flag{position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;color:var(--pink);font-family:Montserrat,sans-serif}
+.holn{font-size:11px;font-weight:700;color:var(--pink);line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips{display:flex;flex-direction:column;gap:3px}
+.chip{font-size:12.5px;line-height:1.25;padding:3px 6px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;cursor:grab}
+.chip.done{text-decoration:line-through;opacity:.6}
+.more,.lk{font-size:12px;color:var(--mute);font-weight:700}
+.lk{color:var(--pink)}
+.dots{display:none;gap:3px;flex-wrap:wrap;justify-content:center}
+.dots i{width:7px;height:7px;border-radius:50%}
+.dots .l{background:#fff;box-shadow:inset 0 0 0 2px var(--pink)}
+.day{padding:16px}
+.day header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.day .hd{font-size:13px;font-weight:700;color:var(--pink);margin:-6px 0 10px}
+.sm{height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--black);color:#fff;font-weight:700;white-space:nowrap}
+.card{display:grid;grid-template-columns:50px minmax(0,1fr);gap:10px;border-radius:10px;padding:10px;margin-bottom:8px;cursor:pointer}
+.card.done .ct{text-decoration:line-through}
+.time{font:700 17px/1.2 Montserrat,sans-serif;white-space:nowrap}
+.body{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.ct{flex-basis:100%;font-size:16px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}
+.body small{flex-basis:100%;font-size:13.5px;opacity:.9}
+.body a{flex-basis:100%;font-size:13.5px;font-weight:700;color:inherit;text-decoration:underline;overflow-wrap:anywhere}
+.tag{font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;background:rgba(255,255,255,.88);color:#111}
+.tag.late{background:var(--red);color:#fff}
+.cbtn{height:34px;padding:0 12px;border-radius:8px;border:0;background:rgba(255,255,255,.92);color:#111;font-weight:700;font-size:13px}
+.empty{color:var(--mute);margin:6px 0}
+.allday{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.allday .ad{border-radius:6px;padding:4px 8px;font-size:13px;font-weight:700;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.allday .adl{font-size:12px;color:var(--mute);font-weight:600}
+.tl{position:relative;max-height:min(640px,70vh);overflow-y:auto;border:1px solid var(--line);border-radius:10px;background:#fff;-webkit-overflow-scrolling:touch}
+.tlin{position:relative}
+.hr{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.hr::after{content:"";position:absolute;left:50px;right:0;top:28px;border-top:1px dashed #efefef}
+.hr span{position:absolute;left:6px;top:2px;font-size:12px;color:var(--mute);font-weight:600}
+.evs{position:absolute;left:50px;right:4px;top:0;bottom:0;cursor:copy}
+.ev{position:absolute;border-radius:6px;padding:3px 6px;font-size:13px;line-height:1.2;overflow:hidden;cursor:pointer;box-shadow:0 0 0 1.5px #fff}
+.ev b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev span{font-size:11.5px;opacity:.9;white-space:nowrap}
+.ev.done b{text-decoration:line-through}
+.nowl{position:absolute;left:44px;right:0;border-top:2px solid #e0201b;z-index:2;pointer-events:none}
+.nowl::before{content:"";position:absolute;left:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:#e0201b}
+.tlh{font-size:12.5px;color:var(--mute);margin:6px 0 0}
+.links{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.links h4{font:700 16px/1.2 Montserrat,sans-serif;margin:0 0 8px}
+.lf{display:grid;gap:8px}
+.inp{width:100%;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:10px;min-height:44px;background:#fff}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--pink)}
+.pk{height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--pink);color:#fff;font-weight:700;white-space:nowrap}
+.li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li .lt{flex:1}
+.li a{color:var(--pink);font-weight:700;overflow-wrap:anywhere}
+.li small{display:block;color:var(--mute);font-size:13.5px}
+.badge{display:inline-block;font-size:11px;font-weight:700;background:var(--black);color:#fff;border-radius:99px;padding:1px 8px;margin-left:4px}
+.li.done a{text-decoration:line-through;opacity:.6}
+.li>input{width:20px;height:20px;accent-color:var(--pink);margin-top:3px}
+.x{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:18px;flex:none}
+.x.arm{background:var(--red);color:#fff;border-color:var(--red);width:auto;padding:0 10px;font-size:13px;font-weight:700}
+.tools{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 4px;align-items:center}
+.tools .inp{flex:1 1 220px;width:auto}
+.tools select.inp{flex:0 1 170px}
+.agenda{padding:8px 16px 16px}
+.agenda h4{font:700 16px/1.2 Montserrat,sans-serif;margin:18px 0 8px;border-bottom:2px solid var(--black);padding-bottom:4px}
+.agenda h4.m{font-size:24px;color:var(--pink);border:0;margin-top:22px}
+.ideas{padding:16px}
+.qa{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;gap:8px;margin:10px 0 16px}
+.icards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.icards .card{margin:0;grid-template-columns:minmax(0,1fr)}
+.flow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;scroll-snap-align:start;align-self:start}
+.col h4{font:700 15px/1.2 Montserrat,sans-serif;margin:0 0 10px;display:flex;justify-content:space-between}
+.col h4 span{color:var(--mute)}
+.fc{border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.fc .ft{font-weight:700;line-height:1.3;cursor:pointer;overflow-wrap:anywhere;display:block;background:none;border:0;padding:0;text-align:left;color:inherit;width:100%}
+.fc .fm{font-size:12.5px;opacity:.9;margin:2px 0 6px}
+.fc .mv{display:flex;gap:6px}
+.fc .mv button{flex:1;white-space:nowrap;height:34px;border:0;border-radius:8px;background:rgba(255,255,255,.92);color:#111;font-weight:700}
+.fc .mv button:disabled{opacity:.35}
+.hide{display:none!important}
+.foot{color:var(--mute);font-size:13px;margin-top:18px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px;z-index:10}
+.dlg{background:#fff;border-radius:16px;width:min(600px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.dlg h3{font-size:24px;margin-bottom:14px}
+.lab{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 6px}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.cats label,.cols label,.plats label{position:relative;display:block}
+.cats input,.cols input,.plats input{position:absolute;opacity:0}
+.cats span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px;border-radius:10px;font-weight:700;font-size:14px;text-align:center;border:3px solid transparent;line-height:1.15}
+.cats input:checked+span{border-color:var(--black);box-shadow:0 0 0 2px #fff inset}
+.cats input:focus-visible+span,.cols input:focus-visible+span,.plats input:focus-visible+span{outline:3px solid var(--pink)}
+.cols{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.cols span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);font-size:11px;font-weight:700}
+.cols input:checked+span{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--black)}
+.cols .auto span{width:auto;padding:0 12px;border-radius:99px;background:#fff}
+.custom{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.cols .custom input{position:static;opacity:1;width:44px;height:36px;border:0;padding:0;background:none;cursor:pointer}
+.plats{display:flex;flex-wrap:wrap;gap:6px}
+.plats span{display:inline-flex;align-items:center;height:38px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);font-weight:600;font-size:14px;cursor:pointer}
+.plats input:checked+span{background:var(--black);color:#fff;border-color:var(--black)}
+.prev{border-radius:10px;padding:10px 12px;font-weight:700;margin-bottom:14px;overflow-wrap:anywhere}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f .w{grid-column:1/-1}
+.f label,.fl{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
+.f input:not([type=radio]):not([type=checkbox]),.f select,.f textarea{font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:44px;width:100%}
+.f textarea{min-height:80px;resize:vertical}
+.hint{font-size:12.5px;font-weight:500;color:var(--mute)}
+details.more2{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;padding:0 12px}
+details.more2 summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+details.more2[open]{padding-bottom:12px}
+details.more2 .f{margin-top:4px}
+.caprow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mini{height:34px;padding:0 12px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:13px;color:var(--ink)}
+.cl{display:grid;gap:6px}
+.cli{display:flex;align-items:center;gap:8px}
+.cli input[type=checkbox]{width:20px;height:20px;accent-color:var(--pink);flex:none}
+.cli span{flex:1;overflow-wrap:anywhere;color:var(--ink);font-weight:500}
+.cli.d span{text-decoration:line-through;color:var(--mute)}
+.cladd{display:flex;gap:6px}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:4px 0 8px}
+.mi{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000;position:relative}
+.mi video,.mi img{display:block;width:100%;height:120px;object-fit:cover;background:#000}
+.mi .mn{display:flex;align-items:center;gap:4px;background:#fff;padding:4px 6px;font-size:12px;color:var(--ink);font-weight:600}
+.mi .mn a{flex:1;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mi .x{width:30px;height:30px;font-size:15px}
+.upl{position:relative;display:inline-flex!important;flex-direction:row!important;align-items:center;justify-content:center;height:44px;padding:0 16px;border-radius:10px;background:var(--pink);color:#fff!important;font-weight:700;cursor:pointer;width:max-content}
+.upl input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.rev{grid-column:1/-1;border:2px solid var(--black);border-radius:12px;padding:12px}
+.rev h4{font:700 17px/1.2 Montserrat,sans-serif;margin:0 0 4px}
+.vz{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.vz.cur{border-color:var(--black)}
+.vzh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mute);font-weight:600}
+.vzh strong{color:var(--ink);font-size:14px}
+.st{font-size:11.5px;font-weight:700;border-radius:99px;padding:1px 9px;color:#fff}
+.st.ceka{background:var(--pink)}.st.dorada{background:var(--red)}.st.odobreno{background:#1E9E4A}
+.vz a{color:var(--pink);font-weight:700;overflow-wrap:anywhere;display:block;margin-top:6px}
+.vz video,.vz img{display:block;width:100%;max-height:320px;background:#000;border-radius:8px;margin-top:6px}
+.vz p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);font-weight:500}
+.vz .fb{background:var(--bg);border-left:3px solid;border-radius:6px;padding:6px 8px}
+.dec{display:grid;gap:8px;margin-top:8px}
+.dec textarea,.sub textarea,.sub input{font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:10px;width:100%;min-height:44px;font-weight:500;color:var(--ink)}
+.dec .bt{display:flex;gap:8px;flex-wrap:wrap}
+.ok{height:44px;padding:0 18px;border:0;border-radius:10px;background:#1E9E4A;color:#fff;font-weight:700}
+.no{height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700}
+.sub{display:grid;gap:8px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.sub .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag.rv-ceka{background:var(--pink);color:#fff}.tag.rv-dorada{background:var(--red);color:#fff}.tag.rv-odobreno{background:#1E9E4A;color:#fff}
+.revs{padding:16px}
+.revs h4{font:700 16px/1.2 Montserrat,sans-serif;margin:18px 0 8px;border-bottom:2px solid var(--black);padding-bottom:4px}
+.cmadd{align-items:flex-end}.cmadd textarea{flex:1;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:10px;min-height:64px;resize:vertical;color:var(--ink);font-weight:500}
+.cmadd .mini{height:44px}
+.cmts{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}
+.cm{padding:8px 10px;background:var(--bg);border-radius:10px;margin-bottom:6px}
+.cm b{font-size:13px}.cm time{font-size:12px;color:var(--mute);margin-left:6px}
+.cm p{margin:2px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.acts div{display:flex;gap:8px;margin-left:auto}
+.btn{height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:600}
+.btn.pri{background:var(--black);border-color:var(--black);color:#fff}
+.btn.del{border-color:var(--red);color:var(--red)}
+.btn.del.arm{background:var(--red);color:#fff}
+.who{font-size:13px;color:var(--mute);margin:10px 0 0}
+.err{color:var(--red);font-weight:600;margin:8px 0 0}
+.err:empty{display:none}
+.share textarea{width:100%;min-height:260px;font:14px/1.45 Barlow,sans-serif;padding:10px;border:1.5px solid var(--line);border-radius:10px}
+.share .acts a{display:inline-flex;align-items:center;text-decoration:none;color:#1faa53;border-color:#1faa53;font-weight:700}
+.me{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.me #meName{color:#bbb;font-size:14px;font-weight:600}
+.me .ghost{height:38px}
+.auth{position:fixed;inset:0;z-index:30;background:var(--black);color:#fff;display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top)) 20px 20px;overflow:auto}
+.authbox{width:min(420px,100%);text-align:center}
+.authbox img{height:110px}
+.authbox h2{font:800 28px/1.1 Montserrat,sans-serif;margin:10px 0 4px}
+.authbox h2 span{color:var(--pink)}
+.authbox p{color:#ccc;margin:8px 0}
+.authbox form,.authbox .pane{display:grid;gap:10px;margin-top:18px;text-align:left}
+.authbox form.hide,.authbox .pane.hide{display:none}
+.authbox input{font-size:16px;padding:12px;border-radius:10px;border:1.5px solid #333;background:#151515;color:#fff;min-height:48px;width:100%}
+.authbox label{font-size:14px;font-weight:600;color:#bbb;display:grid;gap:4px}
+.authbox .pk{height:48px;font-size:16px}
+.authbox .lnk{background:none;border:0;color:var(--pink);font-weight:700;padding:8px 0;text-align:center}
+.authbox .lnk.w{color:#bbb}
+.authbox .err{color:#ff8a8a;text-align:center}
+.authbox .ok2{color:#9be3ad;text-align:center;font-weight:600}
+.authbox b{color:#fff}
+.seed{background:#fff;border:2px dashed var(--pink);border-radius:12px;padding:12px 14px;margin:0 0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.tm{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.tm span{flex:1;overflow-wrap:anywhere}.tm small{display:block;color:var(--mute)}
+@media (max-width:980px){.layout{grid-template-columns:1fr}}
+@media (max-width:700px){.head{flex-wrap:wrap;gap:12px}.head>div:not(.me){flex:1 1 0}.me{width:100%;margin-left:0;justify-content:flex-start}.me #meName{flex:1}}
+@media (max-width:700px){
+ .head img{height:56px}
+ .cell{min-height:58px;padding:4px;align-items:center}
+ .chips,.flag,.lk,.more,.holn{display:none}.dots{display:flex}
+ .dow{text-align:center;padding:8px 2px}
+ .nav h2{font-size:19px;min-width:7.4em}
+ .add{flex:1}
+ .qa{grid-template-columns:1fr 1fr}.qa .inp:first-child{grid-column:1/-1}
+}
+@media (max-width:600px){.f{grid-template-columns:1fr}.cats{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:no-preference){.cell{transition:background .15s}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="head">
+  <img src="logo.png" alt="Football Architect logo">
+  <div><h1>Football Architect <span>media</span></h1>
+  <div class="live" id="live"><i></i><span id="livet">Povezivanje…</span></div></div>
+  <div class="me"><span id="meName"></span><button class="ghost hide" id="teamBtn">Tim</button><button class="ghost" id="outBtn">Odjava</button></div>
+ </div>
+ <div class="bar">
+  <div class="nav" id="mnav">
+   <button class="ib" id="prev" aria-label="Prethodni mjesec">‹</button>
+   <h2 id="mlabel">Prosinac 2026</h2>
+   <button class="ib" id="next" aria-label="Sljedeći mjesec">›</button>
+   <button class="ghost" id="tod">Danas</button>
+  </div>
+  <div class="seg" id="views" role="group" aria-label="Prikaz">
+   <button data-v="mjesec">Kalendar</button>
+   <button data-v="popis">Popis</button>
+   <button data-v="tijek">Tijek</button>
+   <button data-v="ideje">Ideje<b id="icount" class="hide"></b></button>
+   <button data-v="odobrenja">Odobrenja<b id="rcount" class="hide"></b></button>
+  </div>
+  <button class="add" id="addTop">+ Dodaj</button>
+ </div>
+</div></header>
+
+<main><div class="wrap">
+ <p class="msg" id="msg" role="status"></p>
+ <div class="seed hide" id="seedBox"><span>Uvezi stavke iz stare (Claude) verzije aplikacije: <b id="seedN"></b> stavki.</span><button class="pk" id="seedBtn">Uvezi</button></div>
+
+ <section class="panel stat" aria-labelledby="stT">
+  <header><h3 id="stT">Status objava</h3><span class="hint">Ideja → Moramo snimiti → Snimljeno → Editirano → Odobreno → Objavljeno. Dodirni polje za popis.</span></header>
+  <div class="tiles" id="tiles" role="group" aria-label="Statusi"></div>
+  <div class="tlist" id="tileList"></div>
+ </section>
+
+ <section class="panel week" aria-labelledby="wkT">
+  <header>
+   <h3 id="wkT">Obaveze snimanja ovaj tjedan</h3>
+   <div class="wn"><button class="wb" id="wPrev" aria-label="Prethodni tjedan">‹</button><span id="wRange"></span><button class="wb" id="wNext" aria-label="Sljedeći tjedan">›</button><button class="wa" id="wShare">Plan tjedna za WhatsApp</button></div>
+  </header>
+  <div class="prog" id="wProg"></div>
+  <div class="duties" id="duties"></div>
+ </section>
+
+ <div class="bar2">
+  <div class="legend" id="legend" role="group" aria-label="Filtar po kategoriji"></div>
+  <span class="sum" id="sum"></span>
+ </div>
+ <div class="mix" id="mix" aria-hidden="true"></div>
+
+ <section id="vMonth" class="layout">
+  <div class="panel board"><div class="grid" id="grid"></div></div>
+  <aside class="panel day" aria-live="polite">
+   <header><h3 id="dtitle"></h3><button class="sm" id="addDay">+ Dodaj</button></header>
+   <p class="hd" id="dhol"></p>
+   <div id="dlist"></div>
+   <div class="links">
+    <h4>Linkovi za ovaj dan</h4>
+    <div id="llist"></div>
+    <form class="lf" id="lform" autocomplete="off">
+     <input class="inp" type="text" inputmode="url" id="lUrl" placeholder="Zalijepi link videa (YouTube, Instagram, TikTok…)" maxlength="600">
+     <input class="inp" type="text" id="lNote" placeholder="Bilješka (npr. ovo snimamo s U12)" maxlength="200">
+     <div class="lrow"><label class="chk"><input type="checkbox" id="lFilm" checked> Moramo snimiti</label><button class="pk" type="submit">Dodaj link</button></div>
+     <p class="err" id="lerr"></p>
+    </form>
+   </div>
+  </aside>
+ </section>
+
+ <section id="vList" class="panel agenda hide">
+  <div class="tools">
+   <input class="inp" type="search" id="q" placeholder="Pretraži naslov, tekst, bilješke…" aria-label="Pretraži">
+   <select class="inp" id="qWho" aria-label="Zadužen"></select>
+   <select class="inp" id="qPlat" aria-label="Platforma"></select>
+   <label class="chk"><input type="checkbox" id="qHide"> Sakrij objavljeno</label>
+  </div>
+  <div id="listBody"></div>
+ </section>
+
+ <section id="vFlow" class="hide"><div class="flow" id="flow"></div></section>
+
+ <section id="vRev" class="panel revs hide">
+  <h3>Odobrenja montaže</h3>
+  <p class="empty">Snimatelj u stavci pošalje link ili video montaže, a vi ga odobrite ili napišete što treba doraditi.</p>
+  <div id="revBody"></div>
+ </section>
+ <section id="vIdeas" class="panel ideas hide">
+  <h3>Banka ideja</h3>
+  <p class="empty">Ideje bez datuma. Kad odlučite kada, dodirni Zakaži.</p>
+  <form class="qa" id="qaForm" autocomplete="off">
+   <input class="inp" id="qaT" placeholder="Nova ideja, npr. Izazov: 10 žonglica slabijom nogom" maxlength="140">
+   <select class="inp" id="qaC" aria-label="Kategorija"></select>
+   <button class="pk" type="submit">Spremi ideju</button>
+  </form>
+  <div class="icards" id="icards"></div>
+ </section>
+ <p class="foot">Plan kreće od 4. prosinca 2026. Promjene se svima prikazuju uživo. Na računalu stavke možeš povući na drugi dan. Instaliraj: Safari → Dijeli → Dodaj na početni zaslon.</p>
+</div></main>
+
+<div class="scrim hide" id="scrim">
+ <form class="dlg" id="form" autocomplete="off">
+  <h3 id="ftitle">Nova stavka</h3>
+  <p class="lab">Kategorija</p>
+  <div class="cats" id="fCats"></div>
+  <p class="lab">Boja teksta</p>
+  <div class="cols" id="fCols"></div>
+  <div class="prev" id="fPrev">Naslov</div>
+  <div class="f">
+   <label class="w">Naslov<input id="fTitle" required maxlength="140" placeholder="npr. Vježba prvog dodira 1 na 1"></label>
+   <label>Datum<input type="date" id="fDate" min="2026-12-04"><span class="hint">Prazno = ide u Banku ideja</span></label>
+   <label>Od<input type="time" id="fTime" step="300"></label>
+   <label>Do<input type="time" id="fEnd" step="300"></label>
+   <label id="fRepW">Ponavljanje<select id="fRep"><option value="0">Ne ponavljaj</option><option value="4">Svaki tjedan, 4 tjedna</option><option value="8">Svaki tjedan, 8 tjedana</option><option value="12">Svaki tjedan, 12 tjedana</option></select></label>
+   <label>Status<select id="fStat"></select></label>
+   <div class="fl w">Platforme<div class="plats" id="fPlats"></div></div>
+   <label>Zadužen<input id="fWho" maxlength="60" placeholder="Ime" list="whoList"></label>
+   <label>Lokacija<input id="fPlace" maxlength="80" placeholder="Teren, dvorana…"></label>
+   <label class="w">Link (referenca)<input type="text" inputmode="url" id="fLink" maxlength="600" placeholder="https://…"></label>
+   <div class="fl w" id="fMediaW">Videi i slike
+    <div class="media" id="fMedia"></div>
+    <label class="upl" id="fUpl">+ Dodaj video ili sliku<input type="file" id="fFile" accept="video/*,image/*" multiple></label>
+    <span class="hint"><span id="maxHint">Do 100 MB po datoteci.</span> Za dulje videe zalijepi link s Drivea ili iClouda u polje Link.</span>
+    <p class="err" id="fUp"></p>
+   </div>
+   <details class="more2" id="fMore">
+    <summary>Tekst objave, popis kadrova i bilješke</summary>
+    <div class="f">
+     <div class="fl w"><div class="caprow">Tekst objave i hashtagovi<button type="button" class="mini" id="fCapCopy">Kopiraj</button></div><textarea id="fCap" maxlength="2200" placeholder="Opis za Instagram/TikTok, #footballarchitect…"></textarea></div>
+     <div class="fl w">Popis kadrova / zadaci
+      <div class="cl" id="fChk"></div>
+      <div class="cladd"><input id="fChkIn" maxlength="120" placeholder="npr. Snimiti iz drona, krupni kadar lopte"><button type="button" class="mini" id="fChkAdd">Dodaj</button></div>
+     </div>
+     <label class="w">Bilješka<textarea id="fNote" maxlength="1000" placeholder="Oprema, tko dolazi, napomene…"></textarea></label>
+    </div>
+   </details>
+   <div class="rev hide" id="fRev">
+    <h4>Montaža i odobrenje</h4>
+    <span class="hint" id="fRevHint">Snimatelj ovdje šalje gotovu montažu, a tim je odobrava prije objave.</span>
+    <div id="fRevList"></div>
+    <div class="dec hide" id="fDec">
+     <textarea id="fRevFb" maxlength="1500" placeholder="Komentar ili što treba doraditi (npr. skrati uvod, dodaj logo na kraj)…"></textarea>
+     <div class="bt"><button type="button" class="ok" id="fOk">Odobri</button><button type="button" class="no" id="fNo">Treba doraditi</button></div>
+    </div>
+    <div class="sub hide" id="fSub">
+     <span class="lab" style="margin:0">Pošalji novu verziju</span>
+     <input type="text" inputmode="url" id="fRevLink" maxlength="600" placeholder="Link na montažu (Drive, iCloud, WeTransfer, YouTube…)">
+     <div class="row"><label class="upl" id="fRevUpl">+ Ili učitaj video/dokument<input type="file" id="fRevFile" accept="video/*,image/*,application/pdf"></label><span class="hint" id="fRevFileN"></span></div>
+     <textarea id="fRevNote" maxlength="1000" placeholder="Napomena snimatelja (što je promijenjeno)…"></textarea>
+     <div class="row"><button type="button" class="pk" id="fRevSend">Pošalji na odobrenje</button></div>
+    </div>
+    <p class="err" id="fRevErr"></p>
+   </div>
+   <div class="cmts hide" id="fCmts">
+    <p class="lab">Komentari tima</p>
+    <div id="fCmList"></div>
+    <div class="cladd cmadd"><textarea id="fCmIn" maxlength="2000" rows="2" placeholder="Napiši ili izdiktiraj komentar…"></textarea><button type="button" class="mini" id="fCmAdd">Pošalji</button></div>
+    <span class="hint">Umjesto tipkanja dodirni mikrofon na tipkovnici mobitela ili iPada i izgovori komentar. Tekst se upiše sam.</span>
+   </div>
+  </div>
+  <datalist id="whoList"></datalist>
+  <p class="who" id="fWhoEd"></p>
+  <p class="err" id="ferr"></p>
+  <div class="acts">
+   <button type="button" class="btn del hide" id="fDel">Obriši</button>
+   <button type="button" class="btn hide" id="fDup">Dupliciraj</button>
+   <div><button type="button" class="btn" id="fCancel">Odustani</button><button type="submit" class="btn pri" id="fSave">Spremi</button></div>
+  </div>
+ </form>
+</div>
+
+<div class="scrim hide" id="shScrim">
+ <div class="dlg share" role="dialog" aria-labelledby="shT">
+  <h3 id="shT">Plan tjedna za WhatsApp</h3>
+  <textarea id="shText" readonly aria-label="Tekst plana"></textarea>
+  <div class="acts">
+   <a class="btn" id="shWa" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Otvori WhatsApp</a>
+   <div><button type="button" class="btn" id="shClose">Zatvori</button><button type="button" class="btn pri" id="shCopy">Kopiraj tekst</button></div>
+  </div>
+ </div>
+</div>
+
+<div class="auth" id="auth"><div class="authbox">
+ <img src="logo.png" alt="Football Architect logo">
+ <h2>Football Architect <span>media</span></h2>
+ <div id="aLoad" class="pane"><p style="text-align:center">Učitavanje…</p></div>
+ <form id="aLogin" class="hide" autocomplete="on">
+  <label>E-mail<input type="email" id="lgEmail" autocomplete="username" required></label>
+  <label>Lozinka<input type="password" id="lgPass" autocomplete="current-password" required></label>
+  <button class="pk" type="submit">Prijava</button>
+  <button class="lnk" type="button" data-go="aReg">Nemaš račun? Registriraj se</button>
+  <button class="lnk w" type="button" id="forgot">Zaboravljena lozinka</button>
+ </form>
+ <form id="aReg" class="hide" autocomplete="on">
+  <label>Ime i prezime<input id="rgName" maxlength="60" autocomplete="name" required></label>
+  <label>E-mail<input type="email" id="rgEmail" autocomplete="username" required></label>
+  <label>Lozinka (najmanje 6 znakova)<input type="password" id="rgPass" autocomplete="new-password" minlength="6" required></label>
+  <button class="pk" type="submit">Registracija</button>
+  <button class="lnk" type="button" data-go="aLogin">Već imaš račun? Prijavi se</button>
+ </form>
+ <div id="aVerify" class="pane hide">
+  <p>Poslali smo poveznicu za potvrdu na <b id="vEmail"></b>. Otvori e-mail (provjeri i Spam), dodirni poveznicu, pa se vrati ovdje.</p>
+  <button class="pk" type="button" id="vDone">Potvrdio sam e-mail</button>
+  <button class="lnk" type="button" id="vResend">Pošalji ponovno</button>
+  <button class="lnk w" type="button" data-out>Odjava</button>
+ </div>
+ <div id="aPending" class="pane hide">
+  <p>Prijavljen si kao <b id="pEmail"></b>, ali taj e-mail još nije dodan u tim.</p>
+  <p>Zamoli admina da te doda u aplikaciji (Tim), pa dodirni Provjeri ponovno.</p>
+  <button class="pk" type="button" id="pRetry">Provjeri ponovno</button>
+  <button class="lnk w" type="button" data-out>Odjava</button>
+ </div>
+ <div id="aSetup" class="pane hide">
+  <p>Aplikacija još nije povezana s Firebaseom. Upiši svoje podatke u datoteku <b>config.js</b> (vidi upute).</p>
+ </div>
+ <p class="err" id="aErr"></p><p class="ok2" id="aOk"></p>
+</div></div>
+
+<div class="scrim hide" id="teamScrim">
+ <div class="dlg" role="dialog" aria-labelledby="tmT">
+  <h3 id="tmT">Tim</h3>
+  <p class="hint">Aplikaciju mogu otvoriti samo e-mailovi s ovog popisa. Suradnik se registrira istim e-mailom koji ovdje upišeš.</p>
+  <div id="teamList"></div>
+  <form class="cladd" id="teamForm" style="margin-top:12px"><input class="inp" type="email" id="teamIn" placeholder="e-mail suradnika" required><button class="pk" type="submit">Dodaj</button></form>
+  <p class="err" id="teamErr"></p>
+  <div class="acts"><div><button type="button" class="btn" id="teamClose">Zatvori</button></div></div>
+ </div>
+</div>
+
+<script src="config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script>
+{
+const START='2026-12-04';
+const MONTHS=['Siječanj','Veljača','Ožujak','Travanj','Svibanj','Lipanj','Srpanj','Kolovoz','Rujan','Listopad','Studeni','Prosinac'];
+const MGEN=['siječnja','veljače','ožujka','travnja','svibnja','lipnja','srpnja','kolovoza','rujna','listopada','studenoga','prosinca'];
+const DOW=['Pon','Uto','Sri','Čet','Pet','Sub','Ned'];
+const DFULL=['ponedjeljak','utorak','srijeda','četvrtak','petak','subota','nedjelja'];
+const CATS={
+ snimanje:{n:'Snimanje',c:'#FF6A00',t:'#ffffff'},
+ video:{n:'Teren',c:'#1E9E4A',t:'#ffffff'},
+ grafika:{n:'Grafika',c:'#FFD60A',t:'#111111'},
+ mentalitet:{n:'Mentalitet',c:'#1E6BFF',t:'#ffffff'},
+ recap:{n:'Recap tjedna',c:'#D7191F',t:'#ffffff'},
+ zabava:{n:'Zabava',c:'#8B3FD9',t:'#ffffff'},
+ ostalo:{n:'Ostalo',c:'#8B5A2B',t:'#ffffff'}};
+const TCOLS=[['#ffffff','Bijela'],['#111111','Crna'],['#F94267','Roza'],['#FF6A00','Narančasta'],['#FFD60A','Žuta'],['#1E6BFF','Plava'],['#D7191F','Crvena'],['#8B3FD9','Ljubičasta'],['#1E9E4A','Zelena'],['#8B5A2B','Smeđa']];
+const PLATF=['Instagram','TikTok','YouTube','Facebook','Stories','Ostalo'];
+const STATUS=['Ideja','Moramo snimiti','Snimljeno','Editirano','Odobreno','Objavljeno'];
+const SCOL={'Ideja':'#9a9a9a','Moramo snimiti':'#FF6A00','Snimljeno':'#1E6BFF','Editirano':'#F94267','Odobreno':'#1E9E4A','Objavljeno':'#0a0a0a'};
+const SHINT={'Ideja':'još nije zakazano','Moramo snimiti':'čeka snimanje','Snimljeno':'čeka montažu','Editirano':'u montaži / na odobrenju','Odobreno':'spremno za objavu','Objavljeno':'na mrežama'};
+const RVS={ceka:'Čeka odobrenje',dorada:'Treba doraditi',odobreno:'Odobreno'};
+const HOL={'2026-12-24':'Badnjak','2026-12-25':'Božić','2026-12-26':'Sveti Stjepan','2026-12-31':'Stara godina','2027-01-01':'Nova godina','2027-01-06':'Sveta tri kralja','2027-02-14':'Valentinovo','2027-03-28':'Uskrs','2027-03-29':'Uskrsni ponedjeljak','2027-05-01':'Praznik rada','2027-05-27':'Tijelovo','2027-05-30':'Dan državnosti','2027-06-22':'Dan antifašističke borbe','2027-08-05':'Dan pobjede','2027-08-15':'Velika Gospa','2027-11-01':'Svi sveti','2027-11-18':'Dan sjećanja na Vukovar','2027-12-25':'Božić','2027-12-26':'Sveti Stjepan'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
+const isoD=d=>iso(d.getFullYear(),d.getMonth(),d.getDate());
+const TODAY=isoD(new Date());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return isoD(d)};
+const fmtLong=s=>{const d=parse(s);return `${DFULL[(d.getDay()+6)%7]}, ${d.getDate()}. ${MGEN[d.getMonth()]}`};
+const fmtShort=s=>{const d=parse(s);return `${d.getDate()}. ${d.getMonth()+1}.`};
+const okDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
+const okCol=s=>/^#[0-9a-fA-F]{6}$/.test(s||'');
+const okMediaUrl=u=>typeof u==='string'&&/^https:\/\/firebasestorage\.googleapis\.com\/[^\s"'<>]+$/.test(u);
+const safeUrl=u=>{u=String(u||'').trim();if(!u)return '';if(/^http:\/\//i.test(u))u='https://'+u.slice(7);else if(!/^https:\/\//i.test(u))u='https://'+u;return /^https:\/\/[^\s<>"']+\.[^\s<>"']+$/i.test(u)?u:''};
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
+const plLink=n=>n===1?'link':(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?'linka':'linkova';
+const style=i=>`background:${CATS[i.cat].c};color:${i.color||CATS[i.cat].t}`;
+const isDone=i=>['Snimljeno','Editirano','Odobreno','Objavljeno'].includes(i.status);
+const lastV=i=>i.verz.length?i.verz[i.verz.length-1]:null;
+const isLate=i=>i.date&&i.date<TODAY&&i.status!=='Objavljeno'&&!(i.cat==='snimanje'&&isDone(i));
+
+let items=[],links=[],view='mjesec',filter='sve',sel=TODAY<START?START:TODAY,weekOff=0;
+let ym=[parse(sel).getFullYear(),parse(sel).getMonth()];
+const CFG=window.FA_CONFIG||{};const MAXMB=Number(CFG.maxMB)||100;const NM={};
+const nameOf=id=>(NM[id]&&NM[id].name)||'';
+let canWrite=true,col=null,lcol=null,user=null,myId=null,editing=null,armed=false,fCat='snimanje',fColor='',fCheck=[],armedLink=null,cmUnsub=null,dragId=null,assets=null,fMedia=[],armedMedia=null,uploading=0;
+
+$('#fStat').innerHTML=STATUS.map(s=>`<option>${s}</option>`).join('');
+$('#fPlats').innerHTML=PLATF.map(p=>`<label><input type="checkbox" name="plat" value="${p}"><span>${p}</span></label>`).join('');
+$('#fCats').innerHTML=Object.entries(CATS).map(([k,v])=>`<label><input type="radio" name="cat" value="${k}"><span style="background:${v.c};color:${v.t}">${v.n}</span></label>`).join('');
+$('#fCols').innerHTML=`<label class="auto"><input type="radio" name="tc" value=""><span>Auto</span></label>`+TCOLS.map(([c,n])=>`<label title="${n}"><input type="radio" name="tc" value="${c}" aria-label="${n}"><span style="background:${c}"></span></label>`).join('')+`<label class="custom">Vlastita <input type="color" id="fCustom" value="#F94267" aria-label="Vlastita boja teksta"></label>`;
+$('#qaC').innerHTML=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+$('#qPlat').innerHTML='<option value="">Sve platforme</option>'+PLATF.map(p=>`<option>${p}</option>`).join('');
+
+const norm=(id,d)=>{let cat=d.cat||d.type;if(cat==='objava')cat='grafika';if(!CATS[cat])cat='snimanje';
+ let pl=Array.isArray(d.platforms)?d.platforms.filter(p=>PLATF.includes(p)):(PLATF.includes(d.platform)?[d.platform]:[]);
+ return {id,cat,date:okDate(d.date)?d.date:'',time:/^\d{2}:\d{2}$/.test(d.time||'')?d.time:'',end:/^\d{2}:\d{2}$/.test(d.end||'')&&d.time&&d.end>d.time?d.end:'',
+ title:String(d.title||'Bez naslova'),platforms:pl,status:STATUS.includes(d.status)?d.status:({Planirano:'Moramo snimiti','U montaži':'Editirano'}[d.status]||'Moramo snimiti'),
+ who:String(d.who||''),place:String(d.place||''),note:String(d.note||''),caption:String(d.caption||''),link:safeUrl(d.link),
+ check:Array.isArray(d.check)?d.check.slice(0,60).map(c=>({t:String((c&&c.t)||''),d:!!(c&&c.d)})).filter(c=>c.t):[],
+ media:Array.isArray(d.media)?d.media.filter(m=>m&&/^[A-Za-z0-9_\-.:~\/]{1,300}$/.test(m.id||'')&&okMediaUrl(m.u)).slice(0,30).map(m=>({id:m.id,u:m.u,n:String(m.n||'datoteka').slice(0,120),t:String(m.t||''),s:Number(m.s)||0})):[],
+ verz:Array.isArray(d.verz)?d.verz.slice(-20).filter(v=>v&&typeof v==='object').map((v,ix)=>({v:Number(v.v)||ix+1,link:safeUrl(v.link),media:v.media&&/^[A-Za-z0-9_\-.:~\/]{1,300}$/.test(v.media.id||'')&&okMediaUrl(v.media.u)?{id:v.media.id,u:v.media.u,n:String(v.media.n||'datoteka').slice(0,120),t:String(v.media.t||'')}:null,note:String(v.note||''),by:v.by||null,at:Number(v.at)||0,state:RVS[v.state]?v.state:'ceka',fb:String(v.fb||''),fbBy:v.fbBy||null,fbAt:Number(v.fbAt)||0})):[],
+ color:okCol(d.color)?d.color:'',updatedBy:d.updatedBy||null,at:Number(d.updatedAt)||0}};
+const normL=(id,d)=>({id,date:okDate(d.date)?d.date:START,url:safeUrl(d.url),note:String(d.note||''),film:!!d.film,done:!!d.done,at:Number(d.at)||0});
+const dated=()=>items.filter(i=>i.date);
+const vis=()=>dated().filter(i=>filter==='sve'||i.cat===filter);
+const sortI=a=>a.slice().sort((x,y)=>(x.date+(x.time||'99')).localeCompare(y.date+(y.time||'99')));
+const byDate=()=>{const m={};for(const i of vis())(m[i.date]??=[]).push(i);for(const k in m)m[k]=sortI(m[k]);return m};
+const linksBy=()=>{const m={};for(const l of links)(m[l.date]??=[]).push(l);for(const k in m)m[k].sort((a,b)=>a.at-b.at);return m};
+const setMsg=t=>{$('#msg').textContent=t};
+const weekRange=()=>{const base=addDays(TODAY<START?START:TODAY,weekOff*7);const d=parse(base);const from=addDays(base,-((d.getDay()+6)%7));return [from,addDays(from,6)]};
+
+function card(i,opt={}){
+ const meta=[i.platforms.join(', '),i.who&&'Zadužen: '+i.who,i.place&&'Lokacija: '+i.place].filter(Boolean);
+ const ck=i.check.length?`Kadrovi ${i.check.filter(c=>c.d).length}/${i.check.length}`:'';
+ return `<div class="card${i.status==='Objavljeno'?' done':''}" role="button" tabindex="0" data-id="${esc(i.id)}" style="${style(i)}">${opt.noTime?'':`<span class="time">${esc(i.time||'—')}${i.end?`<br><span style="font-size:13px;opacity:.85">${esc(i.end)}</span>`:''}</span>`}<span class="body">${opt.showDate?`<span class="tag" style="background:#111;color:#fff">${i.date?esc(fmtShort(i.date))+(i.time?' '+esc(i.time):''):'bez datuma'}</span>`:''}<span class="tag">${CATS[i.cat].n}</span><span class="tag">${esc(i.status)}</span>${isLate(i)?'<span class="tag late">Kasni</span>':''}${lastV(i)?`<span class="tag rv-${lastV(i).state}">${RVS[lastV(i).state]} · v${lastV(i).v}</span>`:''}${ck?`<span class="tag">${ck}</span>`:''}${i.media.length?`<span class="tag">${i.media.filter(m=>m.t.startsWith('video')).length?'Video':'Mediji'} ${i.media.length}</span>`:''}<span class="ct">${esc(i.title)}</span>${meta.length?`<small>${meta.map(esc).join(' · ')}</small>`:''}${i.link?`<a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">Referenca: ${esc(host(i.link))} ↗</a>`:''}${i.note?`<small>${esc(i.note.length>120?i.note.slice(0,120)+'…':i.note)}</small>`:''}${opt.sched&&canWrite?`<span style="flex-basis:100%;margin-top:4px"><button type="button" class="cbtn" data-sched="${esc(i.id)}">Zakaži</button></span>`:''}</span></div>`;
+}
+
+function renderLegend(){
+ $('#legend').innerHTML=`<button class="lg" data-f="sve" aria-pressed="${filter==='sve'}">Sve</button>`+Object.entries(CATS).map(([k,v])=>`<button class="lg" data-f="${k}" aria-pressed="${filter===k}"><i style="background:${v.c}"></i>${v.n}</button>`).join('');
+ const [y,m]=ym,p=`${y}-${pad(m+1)}`,inM=dated().filter(i=>i.date.startsWith(p));
+ $('#sum').innerHTML=view==='mjesec'?`${MONTHS[m]}: <b>${inM.length}</b> stavki · <b>${inM.filter(i=>i.status==='Objavljeno').length}</b> objavljeno${canWrite?'':' · <b>samo pregled</b>'}`:(canWrite?'':'<b>Samo pregled</b>');
+ const mix=$('#mix');
+ if(view==='mjesec'&&inM.length){mix.classList.remove('hide');mix.innerHTML=Object.entries(CATS).map(([k,v])=>{const n=inM.filter(i=>i.cat===k).length;return n?`<i style="width:${n/inM.length*100}%;background:${v.c}" title="${v.n}: ${n}"></i>`:''}).join('')}
+ else mix.classList.add('hide');
+ const ni=items.filter(i=>!i.date).length,ic=$('#icount');{const nr=items.filter(i=>lastV(i)&&lastV(i).state==='ceka').length,rc=$('#rcount');rc.textContent=nr;rc.classList.toggle('hide',!nr)}ic.textContent=ni;ic.classList.toggle('hide',!ni);
+}
+
+function renderWeek(){
+ const [from,to]=weekRange();
+ $('#wRange').textContent=`${fmtShort(from)} – ${fmtShort(to)}`;
+ $('#wkT').textContent='Obaveze snimanja '+({0:'ovaj tjedan',1:'sljedeći tjedan','-1':'prošli tjedan'}[weekOff]||'u tjednu');
+ const ents=items.filter(i=>i.cat==='snimanje'&&i.date>=from&&i.date<=to);
+ const lks=links.filter(l=>l.film&&l.date>=from&&l.date<=to);
+ const rows=[...ents.map(i=>({k:'e',id:i.id,date:i.date+(i.time||'99'),done:isDone(i),late:!isDone(i)&&i.date<TODAY,html:`<span class="dd">${esc(fmtLong(i.date))}${i.time?' · '+esc(i.time)+(i.end?'–'+esc(i.end):''):''}</span><span class="dt">${esc(i.title)}</span>${i.place||i.who?`<span class="dd">${esc([i.place,i.who].filter(Boolean).join(' · '))}</span>`:''}${i.link?`<a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${esc(host(i.link))} ↗</a>`:''}`})),
+  ...lks.map(l=>({k:'l',id:l.id,date:l.date+'99',done:l.done,late:!l.done&&l.date<TODAY,html:`<span class="dd">${esc(fmtLong(l.date))} · link</span><span class="dt">${esc(l.note||'Video za snimiti')}</span>${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(host(l.url))} ↗</a>`:''}`}))]
+  .sort((a,b)=>a.date.localeCompare(b.date));
+ const dn=rows.filter(r=>r.done).length;
+ $('#wProg').innerHTML=rows.length?`<span>Snimljeno ${dn}/${rows.length}</span><span class="tr"><i style="width:${dn/rows.length*100}%"></i></span>`:'';
+ $('#duties').innerHTML=rows.length?rows.map(r=>`<div class="duty${r.done?' done':''}${r.late?' late':''}"><input type="checkbox" data-k="${r.k}" data-id="${esc(r.id)}" ${r.done?'checked':''} ${canWrite?'':'disabled'} aria-label="Snimljeno"><div>${r.html}${r.late?'<span class="late-b">Kasni</span>':''}</div></div>`).join(''):`<p class="empty">Nema obaveza snimanja za ovaj tjedan. Dodaj stavku u kategoriji Snimanje ili link označen s „Moramo snimiti”.</p>`;
+}
+
+function renderMonth(){
+ const [y,m]=ym;
+ $('#mlabel').textContent=`${MONTHS[m]} ${y}`;
+ $('#prev').disabled=(y<2026||(y===2026&&m<=11));
+ const off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),map=byDate(),lmap=linksBy();
+ let h=DOW.map(d=>`<div class="dow">${d}</div>`).join('');
+ for(let i=0;i<off;i++)h+='<div class="cell pad"></div>';
+ for(let d=1;d<=n;d++){
+  const k=iso(y,m,d),list=map[k]||[],ll=(lmap[k]||[]).length,before=k<START,hol=HOL[k];
+  h+=`<div class="cell${before?' before':''}${k===sel?' sel':''}${k===TODAY?' today':''}${hol?' hol':''}" ${before?'':`data-d="${k}" role="button" tabindex="0"`} aria-label="${d}. ${MGEN[m]}${hol?', '+hol:''}: ${list.length} stavki, ${ll} ${plLink(ll)}"><span class="dn">${d}</span>${k===START?'<span class="flag">START</span>':''}${hol?`<span class="holn">${hol}</span>`:''}<span class="chips">${list.slice(0,3).map(i=>`<span class="chip${i.status==='Objavljeno'?' done':''}" draggable="${canWrite}" data-id="${esc(i.id)}" style="${style(i)}">${i.time?esc(i.time)+' ':''}${esc(i.title)}</span>`).join('')}</span>${list.length>3?`<span class="more">+${list.length-3} još</span>`:''}${ll?`<span class="lk">${ll} ${plLink(ll)}</span>`:''}<span class="dots">${list.slice(0,5).map(i=>`<i style="background:${CATS[i.cat].c}"></i>`).join('')}${ll?'<i class="l"></i>':''}</span></div>`;
+ }
+ const tail=(7-(off+n)%7)%7;
+ for(let i=0;i<tail;i++)h+='<div class="cell pad"></div>';
+ $('#grid').innerHTML=h;
+ $('#dtitle').textContent=fmtLong(sel);
+ $('#dhol').textContent=HOL[sel]||'';
+ const list=map[sel]||[];
+ renderTimeline(list);
+ const dl=lmap[sel]||[];
+ $('#llist').innerHTML=dl.length?dl.map(l=>`<div class="li${l.done?' done':''}">${l.film?`<input type="checkbox" data-lid="${esc(l.id)}" ${l.done?'checked':''} ${canWrite?'':'disabled'} aria-label="Snimljeno">`:''}<div class="lt">${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(host(l.url))} ↗</a>`:'(neispravan link)'}${l.film?'<span class="badge">Snimiti</span>':''}${l.note?`<small>${esc(l.note)}</small>`:''}</div>${canWrite?`<button class="x${armedLink===l.id?' arm':''}" data-del="${esc(l.id)}" aria-label="Obriši link">${armedLink===l.id?'Obriši?':'×'}</button>`:''}</div>`).join(''):'<p class="empty">Još nema linkova za ovaj dan.</p>';
+ $('#lform').classList.toggle('hide',!canWrite||sel<START);
+}
+
+const HH=56,toMin=t=>{const [h,m]=t.split(':').map(Number);return h*60+m},fromMin=m=>`${pad(Math.floor(m/60))}:${pad(m%60)}`;
+let tlDay=null;
+function renderTimeline(list){
+ const old=$('#tl'),keep=old&&tlDay===sel?old.scrollTop:null;
+ const allday=list.filter(i=>!i.time);
+ const ev=list.filter(i=>i.time).map(i=>{const st=toMin(i.time);let en=i.end?toMin(i.end):st+60;if(en<=st)en=st+30;return {i,st,en:Math.min(en,1440)}}).sort((a,b)=>a.st-b.st||b.en-a.en);
+ const H0=Math.min(5,...ev.map(e=>Math.floor(e.st/60))),H1=24;
+ // overlap layout: clusters, greedy columns
+ let cl=[],cEnd=-1;
+ for(const e of ev){if(e.st>=cEnd){cl.push([]);cEnd=e.en}else cEnd=Math.max(cEnd,e.en);cl[cl.length-1].push(e)}
+ for(const g of cl){const cols=[];for(const e of g){let c=cols.findIndex(end=>end<=e.st);if(c<0){c=cols.length;cols.push(0)}cols[c]=e.en;e.c=c}for(const e of g)e.n=cols.length}
+ let h='';
+ if(allday.length)h+=`<div class="allday"><span class="adl">Bez vremena</span>${allday.map(i=>`<div class="ad" data-ev="${esc(i.id)}" style="${style(i)}">${esc(i.title)}</div>`).join('')}</div>`;
+ h+=`<div class="tl" id="tl"><div class="tlin" style="height:${(H1-H0)*HH}px">`;
+ for(let x=H0;x<H1;x++)h+=`<div class="hr" style="top:${(x-H0)*HH}px;height:${HH}px"><span>${pad(x)}:00</span></div>`;
+ if(sel===TODAY){const n=new Date(),nm=n.getHours()*60+n.getMinutes();if(nm>=H0*60)h+=`<div class="nowl" style="top:${(nm-H0*60)/60*HH}px"></div>`}
+ h+=`<div class="evs" id="evs" data-h0="${H0}">`;
+ for(const e of ev){const top=(e.st-H0*60)/60*HH,ht=Math.max((e.en-e.st)/60*HH-2,24),w=100/e.n;
+  h+=`<div class="ev${e.i.status==='Objavljeno'?' done':''}" data-ev="${esc(e.i.id)}" role="button" tabindex="0" style="${style(e.i)};top:${top}px;height:${ht}px;left:calc(${e.c*w}% + 1px);width:calc(${w}% - 3px)" title="${esc(e.i.title)}"><b>${esc(e.i.title)}</b>${ht>34?`<span>${fromMin(e.st)} – ${fromMin(e.en)}${e.i.place&&ht>50?' · '+esc(e.i.place):''}</span>`:''}</div>`}
+ h+=`</div></div></div>`;
+ h+=`<p class="tlh">${list.length?'':'Za ovaj dan nema stavki. '}${canWrite&&sel>=START?'Dodirni prazno mjesto na satnici za novu stavku u to vrijeme.':''}</p>`;
+ $('#dlist').innerHTML=h;
+ const tl=$('#tl');
+ if(keep!=null)tl.scrollTop=keep;
+ else{const first=ev.length?ev[0].st:(sel===TODAY?new Date().getHours()*60-60:8*60);tl.scrollTop=Math.max(0,(Math.max(first,H0*60)-H0*60)/60*HH-10)}
+ tlDay=sel;
+}
+function renderList(){
+ const q=$('#q').value.trim().toLowerCase(),w=$('#qWho').value,p=$('#qPlat').value,hd=$('#qHide').checked;
+ const list=sortI(vis().filter(i=>(!q||[i.title,i.caption,i.note,i.who,i.place].join(' ').toLowerCase().includes(q))&&(!w||i.who===w)&&(!p||i.platforms.includes(p))&&(!hd||i.status!=='Objavljeno')));
+ if(!list.length){$('#listBody').innerHTML=`<p class="empty" style="padding:16px 0">${items.length?'Ništa ne odgovara pretrazi.':'Još nema upisanih stavki.'}</p>`;return}
+ let h='',lm='',ld='';
+ for(const i of list){
+  const d=parse(i.date),mk=i.date.slice(0,7);
+  if(mk!==lm){h+=`<h4 class="m">${MONTHS[d.getMonth()]} ${d.getFullYear()}</h4>`;lm=mk;ld=''}
+  if(i.date!==ld){h+=`<h4>${fmtLong(i.date)}${i.date===TODAY?' · danas':''}${HOL[i.date]?' · '+HOL[i.date]:''}</h4>`;ld=i.date}
+  h+=card(i);
+ }
+ $('#listBody').innerHTML=h;
+}
+function fillWho(){
+ const names=[...new Set(items.map(i=>i.who).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'hr'));
+ const cur=$('#qWho').value;
+ $('#qWho').innerHTML='<option value="">Svi zaduženi</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+ if(names.includes(cur))$('#qWho').value=cur;
+ $('#whoList').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
+}
+
+function renderFlow(){
+ const all=items.filter(i=>filter==='sve'||i.cat===filter);
+ $('#flow').innerHTML=STATUS.map((s,si)=>{
+  const list=all.filter(i=>i.status===s).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
+  return `<div class="col"><h4>${s}<span>${list.length}</span></h4>${list.map(i=>`<div class="fc" style="${style(i)}"><button type="button" class="ft" data-open="${esc(i.id)}">${esc(i.title)}</button><div class="fm">${CATS[i.cat].n} · ${i.date?esc(fmtShort(i.date))+(i.time?' '+esc(i.time):''):'bez datuma'}${isLate(i)?' · KASNI':''}</div>${canWrite?`<div class="mv"><button type="button" data-mv="-1" data-id="${esc(i.id)}" ${si===0?'disabled':''} aria-label="Natrag na ${STATUS[si-1]||''}">‹ Natrag</button><button type="button" data-mv="1" data-id="${esc(i.id)}" ${si===STATUS.length-1?'disabled':''} aria-label="Dalje na ${STATUS[si+1]||''}">Dalje ›</button></div>`:''}</div>`).join('')||'<p class="empty">Prazno</p>'}</div>`;
+ }).join('');
+}
+
+let selTile=null;
+function renderTiles(){
+ const all=items.filter(i=>filter==='sve'||i.cat===filter);
+ $('#tiles').innerHTML=STATUS.map(st=>{const l=all.filter(i=>i.status===st),late=l.filter(isLate).length,wait=l.filter(i=>lastV(i)&&lastV(i).state==='ceka').length;
+  return `<button class="tile" data-s="${st}" aria-pressed="${selTile===st}"><span class="tn">${l.length}</span><span class="tl2">${st}</span><span class="th">${SHINT[st]}</span>${wait?`<span class="tx p">${wait} čeka odobrenje</span>`:''}${late&&st!=='Ideja'?`<span class="tx">${late} kasni</span>`:''}</button>`}).join('');
+ const tl=$('#tileList');
+ if(!selTile){tl.innerHTML='';return}
+ const l=all.filter(i=>i.status===selTile).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.time||'').localeCompare(b.time||''));
+ const shown=selTile==='Objavljeno'?l.slice(-12).reverse():l;
+ tl.innerHTML=l.length?`<div class="icards">${shown.map(i=>card(i,{noTime:true,showDate:true})).join('')}</div>${shown.length<l.length?`<p class="tarr">Prikazano zadnjih ${shown.length} od ${l.length}.</p>`:''}`:`<p class="empty">Nema stavki u statusu ${esc(selTile)}.</p>`;
+}
+function renderRevs(){
+ const withV=items.filter(i=>lastV(i)&&(filter==='sve'||i.cat===filter));
+ const grp=[['ceka','Čeka odobrenje'],['dorada','Treba doraditi'],['odobreno','Nedavno odobreno']];
+ let h='';
+ for(const [k,t] of grp){
+  let l=withV.filter(i=>lastV(i).state===k).sort((a,b)=>lastV(b).at-lastV(a).at);
+  if(k==='odobreno')l=l.slice(0,12);
+  h+=`<h4>${t} (${l.length})</h4>`+(l.length?`<div class="icards">${l.map(i=>card(i,{noTime:true,showDate:true})).join('')}</div>`:'<p class="empty">Ništa.</p>');
+ }
+ $('#revBody').innerHTML=withV.length?h:'<p class="empty">Još nema poslanih montaža. Otvori stavku i u dijelu Montaža i odobrenje pošalji link ili video.</p>';
+}
+let revPending=null,revTok=0;
+async function renderReview(){
+ const box=$('#fRev');if(!editing||!col){box.classList.add('hide');return}
+ box.classList.remove('hide');
+ const it=items.find(i=>i.id===editing);const vz=it?it.verz:[];const tok=++revTok;
+ const ids=[...new Set(vz.flatMap(v=>[v.by,v.fbBy]).filter(Boolean))];
+ let ps={};try{if(user&&ids.length)ps=await user.profiles(ids)}catch(e){}
+ if(tok!==revTok)return;
+ const nm=id=>(ps[id]&&ps[id].name)||'Član tima';
+ const fd=t=>{const d=new Date(t);return `${d.getDate()}. ${d.getMonth()+1}. ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+ const list=$('#fRevList');list.innerHTML='';
+ if(!vz.length){const p=document.createElement('p');p.className='empty';p.textContent='Još nije poslana nijedna verzija.';list.append(p)}
+ vz.slice().reverse().forEach((v,ix)=>{
+  const el=document.createElement('div');el.className='vz'+(ix===0?' cur':'');
+  const hd=document.createElement('div');hd.className='vzh';
+  const s1=document.createElement('strong');s1.textContent='Verzija '+v.v;
+  const st=document.createElement('span');st.className='st '+v.state;st.textContent=RVS[v.state];
+  const who=document.createElement('span');who.textContent=nm(v.by)+' · '+fd(v.at);
+  hd.append(s1,st,who);el.append(hd);
+  if(v.link){const a=document.createElement('a');a.href=v.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent=host(v.link)+' ↗ otvori montažu';el.append(a)}
+  if(v.media){const src=v.media.u;let m;
+   if(v.media.t.startsWith('video')){m=document.createElement('video');m.controls=true;m.preload='metadata';m.playsInline=true;m.src=src;el.append(m)}
+   else if(v.media.t.startsWith('image')){m=document.createElement('img');m.alt=v.media.n;m.src=src;el.append(m)}
+   const a=document.createElement('a');a.href=src;a.target='_blank';a.rel='noopener';a.textContent=v.media.n+' ↗';el.append(a)}
+  if(v.note){const p=document.createElement('p');p.textContent=v.note;el.append(p)}
+  if(v.fbAt){const p=document.createElement('p');p.className='fb';p.style.borderColor=v.state==='odobreno'?'#1E9E4A':'var(--red)';p.textContent=`${nm(v.fbBy)} (${fd(v.fbAt)}): ${v.fb||(v.state==='odobreno'?'Odobreno.':'')}`;el.append(p)}
+  list.append(el);
+ });
+ const last=vz[vz.length-1];
+ $('#fDec').classList.toggle('hide',!(last&&last.state==='ceka'&&canWrite));
+ $('#fSub').classList.toggle('hide',!canWrite||(last&&last.state==='ceka'));
+ $('#fRevUpl').classList.toggle('hide',!assets);
+ $('#fRevHint').textContent=last&&last.state==='ceka'?'Nova verzija čeka odobrenje. Pogledajte je, pa odobrite ili napišite što treba doraditi.':last&&last.state==='dorada'?'Snimatelj neka pošalje doradenu verziju.':'Snimatelj ovdje šalje gotovu montažu, a tim je odobrava prije objave.';
+}
+async function updVerz(fn,extra){
+ const it=items.find(i=>i.id===editing);if(!it||!col)return false;
+ const vz=it.verz.map(v=>({...v,media:v.media?{...v.media}:null}));fn(vz);
+ try{await col.doc(it.id).update({verz:vz,...extra,updatedBy:myId,updatedAt:Date.now()});if(extra.status)$('#fStat').value=extra.status;return true}
+ catch(err){$('#fRevErr').textContent=errText(err);return false}
+}
+function renderIdeas(){
+ const list=items.filter(i=>!i.date&&(filter==='sve'||i.cat===filter)).sort((a,b)=>b.at-a.at);
+ $('#icards').innerHTML=list.length?list.map(i=>card(i,{noTime:true,sched:true})).join(''):'<p class="empty">Banka ideja je prazna. Upiši prvu ideju gore.</p>';
+ $('#qaForm').classList.toggle('hide',!canWrite);
+}
+
+function render(){
+ renderLegend();renderTiles();renderWeek();fillWho();
+ const map={mjesec:'#vMonth',popis:'#vList',tijek:'#vFlow',ideje:'#vIdeas',odobrenja:'#vRev'};
+ for(const [k,s] of Object.entries(map))$(s).classList.toggle('hide',view!==k);
+ $('#mnav').classList.toggle('hide',view!=='mjesec');
+ for(const b of document.querySelectorAll('#views button'))b.setAttribute('aria-pressed',b.dataset.v===view);
+ $('#addTop').disabled=!canWrite;$('#addDay').classList.toggle('hide',!canWrite||sel<START);
+ if(view==='mjesec')renderMonth();else if(view==='popis')renderList();else if(view==='tijek')renderFlow();else if(view==='odobrenja')renderRevs();else renderIdeas();
+ if(editing&&!$('#scrim').classList.contains('hide'))renderReview();
+}
+
+function shift(n){let [y,m]=ym;m+=n;if(m<0){m=11;y--}if(m>11){m=0;y++}if(y<2026||(y===2026&&m<11))return;ym=[y,m];render()}
+
+/* form */
+function updPrev(){const p=$('#fPrev');p.textContent=$('#fTitle').value.trim()||'Ovako će izgledati naslov';p.style.background=CATS[fCat].c;p.style.color=fColor||CATS[fCat].t}
+function renderChk(){
+ $('#fChk').innerHTML=fCheck.map((c,ix)=>`<div class="cli${c.d?' d':''}"><input type="checkbox" data-ci="${ix}" ${c.d?'checked':''} ${canWrite?'':'disabled'} aria-label="Gotovo"><span>${esc(c.t)}</span>${canWrite?`<button type="button" class="x" data-cx="${ix}" aria-label="Ukloni">×</button>`:''}</div>`).join('');
+ $('#fChkIn').parentElement.classList.toggle('hide',!canWrite);
+}
+async function renderCm(docs){
+ if(!docs.length){$('#fCmList').innerHTML='<p class="empty">Još nema komentara.</p>';return}
+ const ids=[...new Set(docs.map(d=>d.by).filter(Boolean))];
+ let ps={};try{if(user&&ids.length)ps=await user.profiles(ids)}catch(e){}
+ $('#fCmList').innerHTML='';
+ for(const d of docs){
+  const el=document.createElement('div');el.className='cm';
+  const b=document.createElement('b');b.textContent=(ps[d.by]&&ps[d.by].name)||'Član tima';
+  const t=document.createElement('time');const dt=new Date(d.at||0);t.textContent=`${dt.getDate()}. ${dt.getMonth()+1}. ${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+  const p=document.createElement('p');p.textContent=d.text;
+  el.append(b,t,p);$('#fCmList').append(el);
+ }
+}
+function renderMedia(){
+ const box=$('#fMedia');box.innerHTML='';
+ for(const m of fMedia){
+  const el=document.createElement('div');el.className='mi';
+  const src=m.u;
+  let v;
+  if(m.t.startsWith('video')){v=document.createElement('video');v.controls=true;v.preload='metadata';v.playsInline=true;v.src=src}
+  else if(m.t.startsWith('image')){v=document.createElement('img');v.alt=m.n;v.loading='lazy';v.src=src}
+  else{v=document.createElement('div');v.style.height='120px'}
+  const bar=document.createElement('div');bar.className='mn';
+  const a=document.createElement('a');a.href=src;a.target='_blank';a.rel='noopener';a.textContent=m.n;a.title=m.n;
+  bar.append(a);
+  if(canWrite&&assets){const x=document.createElement('button');x.type='button';x.className='x'+(armedMedia===m.id?' arm':'');x.dataset.mid=m.id;x.textContent=armedMedia===m.id?'Obriši?':'×';x.setAttribute('aria-label','Obriši datoteku');bar.append(x)}
+  el.append(v,bar);box.append(el);
+ }
+ $('#fUpl').classList.toggle('hide',!canWrite||!assets);
+ $('#fMediaW').classList.toggle('hide',!fMedia.length&&(!canWrite||!assets));
+}
+async function saveMedia(){if(editing&&col){try{await col.doc(editing).update({media:fMedia,updatedBy:myId,updatedAt:Date.now()})}catch(err){$('#fUp').textContent=errText(err)}}}
+async function openForm(it,date,focusDate,preset){
+ if(!it&&!canWrite)return;
+ editing=it?it.id:null;armed=false;
+ const f=$('#form');f.reset();$('#ferr').textContent='';$('#fWhoEd').textContent='';
+ $('#ftitle').textContent=it?(canWrite?'Uredi stavku':'Stavka'):(date===''?'Nova ideja':'Nova stavka');
+ fCat=it?it.cat:(filter!=='sve'?filter:'snimanje');fColor=it?it.color:'';fCheck=it?it.check.map(c=>({...c})):[];fMedia=it?it.media.map(m=>({...m})):[];armedMedia=null;$('#fUp').textContent='';
+ f.querySelector(`input[name=cat][value="${fCat}"]`).checked=true;
+ const tc=f.querySelector(`input[name=tc][value="${fColor}"]`);if(tc)tc.checked=true;else if(fColor)$('#fCustom').value=fColor;
+ $('#fTitle').value=it?it.title:'';$('#fDate').value=it?it.date:(date??sel);
+ $('#fTime').value=it?it.time:((preset&&preset.time)||'');$('#fEnd').value=it?it.end:((preset&&preset.end)||'');
+ for(const c of f.querySelectorAll('input[name=plat]'))c.checked=!!it&&it.platforms.includes(c.value);
+ $('#fStat').value=it?it.status:(date===''?'Ideja':'Moramo snimiti');$('#fWho').value=it?it.who:'';
+ $('#fPlace').value=it?it.place:'';$('#fLink').value=it?it.link:'';$('#fNote').value=it?it.note:'';$('#fCap').value=it?it.caption:'';
+ $('#fMore').open=!!(it&&(it.caption||it.note||it.check.length));
+ $('#fRepW').classList.toggle('hide',!!it);$('#fRep').value='0';
+ const del=$('#fDel');del.classList.toggle('hide',!it||!canWrite);del.classList.remove('arm');del.textContent='Obriši';
+ $('#fDup').classList.toggle('hide',!it||!canWrite);
+ $('#fSave').classList.toggle('hide',!canWrite);
+ for(const el of f.elements)if(el.tagName!=='BUTTON'&&el.tagName!=='DETAILS')el.disabled=!canWrite;
+ renderChk();renderMedia();updPrev();revPending=null;$('#fRevLink').value='';$('#fRevNote').value='';$('#fRevFb').value='';$('#fRevErr').textContent='';$('#fRevFileN').textContent='';renderReview();
+ if(cmUnsub){cmUnsub();cmUnsub=null}
+ $('#fCmts').classList.toggle('hide',!it||!col);
+ if(it&&col){
+  $('#fCmList').innerHTML='<p class="empty">Učitavam…</p>';$('#fCmIn').parentElement.classList.toggle('hide',!canWrite);
+  try{cmUnsub=col.doc(it.id).collection('komentari').orderBy('at').limit(200).onSnapshot(s=>{if(editing===it.id)renderCm(s.docs.filter(d=>d.exists).map(d=>{const x=d.data()||{};return {text:String(x.text||''),by:x.by||null,at:Number(x.at)||0}}))},()=>{$('#fCmList').innerHTML='<p class="empty">Komentari se ne mogu učitati.</p>'})}catch(e){}
+ }
+ $('#scrim').classList.remove('hide');
+ if(focusDate)setTimeout(()=>$('#fDate').focus(),30);
+ else if(canWrite&&window.innerWidth>700)setTimeout(()=>$('#fTitle').focus(),30);
+ if(it&&it.updatedBy&&user){
+  try{const ps=await user.profiles([it.updatedBy]);const nm=ps[it.updatedBy]&&ps[it.updatedBy].name;
+   if(nm&&editing===it.id)$('#fWhoEd').textContent='Zadnje uredio/la: '+nm}catch(e){}
+ }
+}
+function closeForm(){$('#scrim').classList.add('hide');editing=null;if(cmUnsub){cmUnsub();cmUnsub=null}}
+
+function errText(e){
+ const c=e&&e.code;
+ if(c==='permission-denied')return 'Nemaš dozvolu. Provjeri jesi li u timu (admin te dodaje pod Tim).';
+ if(c==='resource-exhausted')return 'Dosegnuto je besplatno ograničenje Firebasea za danas. Pokušaj sutra.';
+ if(c==='storage/unauthorized')return 'Nemaš dozvolu za učitavanje datoteka.';
+ if(c==='storage/quota-exceeded')return 'Prostor za videe je pun. Obriši stare videe ili koristi linkove.';
+ if(c==='unavailable')return 'Nema veze s internetom. Promjena će se spremiti kad se veza vrati.';
+ if(c==='quota_exceeded')return 'Kalendar je pun. Obriši stare stavke pa pokušaj ponovno.';
+ if(c==='resource_exhausted')return 'Previše zahtjeva odjednom. Pričekaj tren i pokušaj ponovno.';
+ return 'Spremanje nije uspjelo. Provjeri vezu i pokušaj ponovno.';
+}
+function formData(){
+ const rawLink=$('#fLink').value.trim();
+ return {raw:rawLink,data:{cat:fCat,color:okCol(fColor)?fColor:'',title:$('#fTitle').value.trim(),date:$('#fDate').value,time:$('#fTime').value,end:$('#fTime').value?$('#fEnd').value:'',
+  platforms:[...document.querySelectorAll('input[name=plat]:checked')].map(c=>c.value),status:$('#fStat').value,
+  who:$('#fWho').value.trim(),place:$('#fPlace').value.trim(),link:safeUrl(rawLink),caption:$('#fCap').value,
+  check:fCheck,media:fMedia,verz:((items.find(i=>i.id===editing)||{}).verz||[]),note:$('#fNote').value.trim(),updatedBy:myId,updatedAt:Date.now()}};
+}
+
+$('#fCats').addEventListener('change',e=>{fCat=e.target.value;updPrev()});
+$('#fCols').addEventListener('change',e=>{if(e.target.name==='tc'){fColor=e.target.value;updPrev()}});
+$('#fCustom').addEventListener('input',e=>{fColor=e.target.value;for(const r of document.querySelectorAll('input[name=tc]'))r.checked=false;updPrev()});
+$('#fTitle').addEventListener('input',updPrev);
+let lastStart='';$('#fTime').addEventListener('focus',()=>{lastStart=$('#fTime').value});
+$('#fTime').addEventListener('change',()=>{const t=$('#fTime').value,en=$('#fEnd').value;if(!t)return;
+ const dur=lastStart&&en?toMin(en)-toMin(lastStart):60;$('#fEnd').value=fromMin(Math.min(toMin(t)+(dur>0?dur:60),1439));lastStart=t});
+const addChk=()=>{const v=$('#fChkIn').value.trim();if(!v||fCheck.length>=60)return;fCheck.push({t:v,d:false});$('#fChkIn').value='';renderChk();$('#fChkIn').focus()};
+$('#fChkAdd').addEventListener('click',addChk);
+$('#fChkIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addChk()}});
+$('#fChk').addEventListener('change',e=>{const i=e.target.dataset.ci;if(i!=null){fCheck[i].d=e.target.checked;renderChk()}});
+$('#fChk').addEventListener('click',e=>{const i=e.target.closest('[data-cx]');if(i){fCheck.splice(+i.dataset.cx,1);renderChk()}});
+$('#fCapCopy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#fCap').value);b.textContent='Kopirano'}catch(err){$('#fCap').select();b.textContent='Označeno, kopiraj'}setTimeout(()=>b.textContent='Kopiraj',1600)});
+const sendCm=async()=>{
+ const v=$('#fCmIn').value.trim();if(!v||!editing||!col)return;
+ try{await col.doc(editing).collection('komentari').doc().set({text:v,by:myId,at:Date.now()});$('#fCmIn').value=''}catch(err){$('#ferr').textContent=errText(err)}
+};
+$('#fCmAdd').addEventListener('click',sendCm);
+$('#fRevFile').addEventListener('change',async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f||!assets)return;
+ if(f.size>MAXMB*1024*1024){$('#fRevErr').textContent=`Datoteka je veća od ${MAXMB} MB. Pošalji link (Drive, iCloud, WeTransfer).`;return}
+ $('#fRevFileN').textContent='Učitavam '+f.name+'…';$('#fRevSend').disabled=true;
+ try{const r=await assets.upload(f);revPending={id:r.id,u:r.url,n:f.name.slice(0,120),t:r.contentType||f.type||''};$('#fRevFileN').textContent='Spremno: '+f.name}
+ catch(err){$('#fRevFileN').textContent='';$('#fRevErr').textContent='Učitavanje nije uspjelo. Pokušaj ponovno ili pošalji link.'}
+ $('#fRevSend').disabled=false;
+});
+$('#fRevSend').addEventListener('click',async()=>{
+ $('#fRevErr').textContent='';const raw=$('#fRevLink').value.trim(),link=safeUrl(raw);
+ if(raw&&!link){$('#fRevErr').textContent='Link nije ispravan.';return}
+ if(!link&&!revPending){$('#fRevErr').textContent='Zalijepi link ili učitaj datoteku.';return}
+ const note=$('#fRevNote').value.trim(),media=revPending;
+ const ok=await updVerz(vz=>vz.push({v:(vz.length?vz[vz.length-1].v:0)+1,link,media,note,by:myId,at:Date.now(),state:'ceka',fb:'',fbBy:null,fbAt:0}),{status:'Editirano'});
+ if(ok){revPending=null;$('#fRevLink').value='';$('#fRevNote').value='';$('#fRevFileN').textContent=''}
+});
+const decide=async st=>{
+ const fb=$('#fRevFb').value.trim();
+ if(st==='dorada'&&!fb){$('#fRevErr').textContent='Napiši što treba doraditi.';$('#fRevFb').focus();return}
+ $('#fRevErr').textContent='';
+ const ok=await updVerz(vz=>{const l=vz[vz.length-1];if(l){l.state=st;l.fb=fb;l.fbBy=myId;l.fbAt=Date.now()}},{status:st==='odobreno'?'Odobreno':'Editirano'});
+ if(ok)$('#fRevFb').value='';
+};
+$('#fOk').addEventListener('click',()=>decide('odobreno'));
+$('#fNo').addEventListener('click',()=>decide('dorada'));
+$('#fFile').addEventListener('change',async e=>{
+ const files=[...e.target.files];e.target.value='';if(!assets||!files.length)return;
+ const msg=$('#fUp');msg.textContent='';
+ for(const f of files){
+  if(f.size>MAXMB*1024*1024){msg.textContent=`„${f.name}” je veći od ${MAXMB} MB. Skrati ga ili zalijepi link s Drivea/iClouda.`;continue}
+  if(fMedia.length>=30){msg.textContent='Najviše 30 datoteka po stavci.';break}
+  uploading++;$('#fUpl').firstChild.textContent=`Učitavam ${f.name}…`;$('#fSave').disabled=true;
+  const forId=editing;
+  try{const r=await assets.upload(f);
+   if(editing===forId){fMedia.push({id:r.id,u:r.url,n:f.name.slice(0,120),t:r.contentType||f.type||'',s:r.sizeBytes||f.size});renderMedia();await saveMedia()}}
+  catch(err){msg.textContent=`„${f.name}” nije učitan. ${err&&err.message?'':'Provjeri vezu i pokušaj ponovno.'}`.trim();if(err&&err.message)msg.textContent+=' ('+err.message+')'}
+  uploading--;
+ }
+ $('#fUpl').firstChild.textContent='+ Dodaj video ili sliku';if(!uploading)$('#fSave').disabled=false;
+});
+$('#fMedia').addEventListener('click',async e=>{
+ const x=e.target.closest('[data-mid]');if(!x)return;const id=x.dataset.mid;
+ if(armedMedia!==id){armedMedia=id;renderMedia();return}
+ armedMedia=null;fMedia=fMedia.filter(m=>m.id!==id);renderMedia();await saveMedia();
+ try{if(assets)await assets.delete(id)}catch(err){}
+});
+$('#fCmIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();sendCm()}});
+
+$('#form').addEventListener('submit',async e=>{
+ e.preventDefault();if(!col||!canWrite)return;
+ const {raw,data}=formData();
+ if(!data.title){$('#ferr').textContent='Upiši naslov.';return}
+ if(data.end&&data.end<=data.time){$('#ferr').textContent='Kraj mora biti nakon početka.';return}
+ if(raw&&!data.link){$('#ferr').textContent='Link nije ispravan.';return}
+ if(data.date&&(!okDate(data.date)||data.date<START)){$('#ferr').textContent='Datum mora biti od 4. 12. 2026. nadalje.';return}
+ const rep=editing||!data.date?0:+$('#fRep').value;
+ const btn=$('#fSave');btn.disabled=true;btn.textContent='Spremam…';
+ try{
+  await (editing?col.doc(editing):col.doc()).set(data);
+  for(let w=1;w<rep;w++)await col.doc().set({...data,date:addDays(data.date,7*w),check:data.check.map(c=>({t:c.t,d:false})),media:[],verz:[]});
+  if(data.date){sel=data.date;const d=parse(sel);ym=[d.getFullYear(),d.getMonth()]}
+  closeForm();render();
+ }catch(err){$('#ferr').textContent=errText(err)}
+ btn.disabled=false;btn.textContent='Spremi';
+});
+$('#fDup').addEventListener('click',async()=>{
+ if(!editing||!col)return;const {data}=formData();
+ if(!data.title){$('#ferr').textContent='Upiši naslov.';return}
+ try{const ref=col.doc();await ref.set({...data,title:data.title+' (kopija)',status:data.date?'Moramo snimiti':'Ideja',check:data.check.map(c=>({t:c.t,d:false})),media:[],verz:[]});
+  const it=norm(ref.id,{...data,title:data.title+' (kopija)',media:[],verz:[]});closeForm();openForm(it)}catch(err){$('#ferr').textContent=errText(err)}
+});
+$('#fDel').addEventListener('click',async()=>{
+ if(!editing||!col)return;
+ const b=$('#fDel');
+ if(!armed){armed=true;b.classList.add('arm');b.textContent='Sigurno? Obriši';return}
+ b.disabled=true;
+ try{await col.doc(editing).delete();closeForm();render()}catch(err){$('#ferr').textContent=errText(err)}
+ b.disabled=false;
+});
+$('#fCancel').addEventListener('click',closeForm);
+$('#scrim').addEventListener('click',e=>{if(e.target.id==='scrim')closeForm()});
+
+/* links */
+$('#lform').addEventListener('submit',async e=>{
+ e.preventDefault();if(!lcol||!canWrite)return;
+ const url=safeUrl($('#lUrl').value);
+ if(!url){$('#lerr').textContent='Zalijepi ispravan link.';return}
+ $('#lerr').textContent='';
+ try{await lcol.doc().set({date:sel,url,note:$('#lNote').value.trim(),film:$('#lFilm').checked,done:false,at:Date.now(),addedBy:myId});
+  $('#lUrl').value='';$('#lNote').value='';$('#lFilm').checked=true}
+ catch(err){$('#lerr').textContent=errText(err)}
+});
+$('#llist').addEventListener('click',async e=>{
+ const d=e.target.closest('[data-del]');if(!d||!lcol)return;
+ const id=d.dataset.del;
+ if(armedLink!==id){armedLink=id;renderMonth();return}
+ armedLink=null;try{await lcol.doc(id).delete()}catch(err){$('#lerr').textContent=errText(err)}
+});
+$('#llist').addEventListener('change',async e=>{
+ const c=e.target.closest('[data-lid]');if(!c||!lcol)return;
+ try{await lcol.doc(c.dataset.lid).update({done:c.checked})}catch(err){$('#lerr').textContent=errText(err)}
+});
+$('#duties').addEventListener('change',async e=>{
+ const c=e.target.closest('input[data-k]');if(!c)return;
+ try{
+  if(c.dataset.k==='l'&&lcol)await lcol.doc(c.dataset.id).update({done:c.checked});
+  else if(col)await col.doc(c.dataset.id).update({status:c.checked?'Snimljeno':'Moramo snimiti',updatedBy:myId,updatedAt:Date.now()});
+ }catch(err){setMsg(errText(err));c.checked=!c.checked}
+});
+
+/* WhatsApp plan */
+$('#wShare').addEventListener('click',()=>{
+ const [from,to]=weekRange();
+ const list=sortI(dated().filter(i=>i.date>=from&&i.date<=to)),lk=links.filter(l=>l.date>=from&&l.date<=to);
+ let t=`*Football Architect media*\nPlan tjedna ${fmtShort(from)} – ${fmtShort(to)}\n`;
+ for(let k=0;k<7;k++){
+  const d=addDays(from,k),di=list.filter(i=>i.date===d),dl=lk.filter(l=>l.date===d);
+  if(!di.length&&!dl.length)continue;
+  const nm=fmtLong(d);t+=`\n*${nm[0].toUpperCase()+nm.slice(1)}*${HOL[d]?' ('+HOL[d]+')':''}\n`;
+  for(const i of di)t+=`• ${i.time?i.time+(i.end?'–'+i.end:'')+' ':''}[${CATS[i.cat].n}] ${i.title}${i.who?' – '+i.who:''}${i.place?', '+i.place:''}${i.status==='Objavljeno'?' ✓':''}\n`;
+  for(const l of dl)t+=`• Link${l.film?' (snimiti)':''}: ${l.url}${l.note?' – '+l.note:''}\n`;
+ }
+ if(!list.length&&!lk.length)t+='\nOvaj tjedan još nema upisanih stavki.\n';
+ $('#shText').value=t.trim();
+ $('#shWa').href='https://wa.me/?text='+encodeURIComponent(t.trim());
+ $('#shScrim').classList.remove('hide');
+});
+$('#shCopy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#shText').value);b.textContent='Kopirano'}catch(err){$('#shText').select();b.textContent='Označeno, kopiraj'}setTimeout(()=>b.textContent='Kopiraj tekst',1600)});
+$('#shClose').addEventListener('click',()=>$('#shScrim').classList.add('hide'));
+$('#shScrim').addEventListener('click',e=>{if(e.target.id==='shScrim')$('#shScrim').classList.add('hide')});
+
+/* ideas, flow */
+$('#qaForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!col||!canWrite)return;const t=$('#qaT').value.trim();if(!t)return;
+ try{await col.doc().set({cat:$('#qaC').value,title:t,date:'',status:'Ideja',platforms:[],check:[],updatedBy:myId,updatedAt:Date.now()});$('#qaT').value=''}catch(err){setMsg(errText(err))}
+});
+$('#flow').addEventListener('click',async e=>{
+ const o=e.target.closest('[data-open]');if(o){const it=items.find(i=>i.id===o.dataset.open);if(it)openForm(it);return}
+ const b=e.target.closest('[data-mv]');if(!b||!col)return;
+ const it=items.find(i=>i.id===b.dataset.id);if(!it)return;
+ const ns=STATUS[STATUS.indexOf(it.status)+(+b.dataset.mv)];if(!ns)return;
+ b.disabled=true;try{await col.doc(it.id).update({status:ns,updatedBy:myId,updatedAt:Date.now()})}catch(err){setMsg(errText(err))}
+});
+
+/* general */
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(!$('#shScrim').classList.contains('hide'))$('#shScrim').classList.add('hide');else if(!$('#scrim').classList.contains('hide'))closeForm();return}
+ const t=e.target;
+ if((e.key==='Enter'||e.key===' ')&&t.matches&&t.matches('.card')){e.preventDefault();const it=items.find(i=>i.id===t.dataset.id);if(it)openForm(it);return}
+ if((e.key==='Enter'||e.key===' ')&&t.matches&&t.matches('.cell[data-d]')){e.preventDefault();sel=t.dataset.d;render();return}
+ if($('#scrim').classList.contains('hide')&&view==='mjesec'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+  if(e.key==='ArrowLeft')shift(-1);if(e.key==='ArrowRight')shift(1);
+ }
+});
+$('#prev').addEventListener('click',()=>shift(-1));
+$('#next').addEventListener('click',()=>shift(1));
+$('#wPrev').addEventListener('click',()=>{weekOff--;renderWeek()});
+$('#wNext').addEventListener('click',()=>{weekOff++;renderWeek()});
+$('#tod').addEventListener('click',()=>{sel=TODAY<START?START:TODAY;const d=parse(sel);ym=[d.getFullYear(),d.getMonth()];weekOff=0;render()});
+$('#views').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;render()}});
+$('#legend').addEventListener('click',e=>{const b=e.target.closest('button');if(b){filter=b.dataset.f;render()}});
+for(const id of ['#q','#qWho','#qPlat','#qHide'])$(id).addEventListener('input',renderList);
+$('#grid').addEventListener('click',e=>{
+ const ch=e.target.closest('.chip');if(ch&&window.innerWidth>700){const it=items.find(i=>i.id===ch.dataset.id);if(it){sel=it.date;render();openForm(it);return}}
+ const c=e.target.closest('.cell[data-d]');if(!c)return;
+ sel=c.dataset.d;armedLink=null;render();
+ if(window.innerWidth<=980)document.querySelector('.day').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('#grid').addEventListener('dblclick',e=>{if(e.target.closest('.chip'))return;const c=e.target.closest('.cell[data-d]');if(c&&canWrite)openForm(null,c.dataset.d)});
+$('#grid').addEventListener('dragstart',e=>{const ch=e.target.closest('.chip');if(!ch||!canWrite)return;dragId=ch.dataset.id;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch(err){}});
+$('#grid').addEventListener('dragover',e=>{const c=e.target.closest('.cell[data-d]');if(!c||!dragId)return;e.preventDefault();for(const o of document.querySelectorAll('.cell.over'))if(o!==c)o.classList.remove('over');c.classList.add('over')});
+$('#grid').addEventListener('dragleave',e=>{const c=e.target.closest('.cell');if(c&&!c.contains(e.relatedTarget))c.classList.remove('over')});
+$('#grid').addEventListener('drop',async e=>{
+ const c=e.target.closest('.cell[data-d]');e.preventDefault();const id=dragId;dragId=null;
+ for(const o of document.querySelectorAll('.cell.over'))o.classList.remove('over');
+ if(!c||!id||!col)return;const it=items.find(i=>i.id===id);if(!it||it.date===c.dataset.d)return;
+ try{await col.doc(id).update({date:c.dataset.d,updatedBy:myId,updatedAt:Date.now()});sel=c.dataset.d;render()}catch(err){setMsg(errText(err))}
+});
+$('#grid').addEventListener('dragend',()=>{dragId=null;for(const o of document.querySelectorAll('.cell.over'))o.classList.remove('over')});
+const openById=e=>{
+ if(e.target.closest('a'))return;
+ const s=e.target.closest('[data-sched]');if(s){const it=items.find(i=>i.id===s.dataset.sched);if(it){openForm(it,undefined,true);if(!it.date){$('#fDate').value=sel;$('#fStat').value='Moramo snimiti'}}return}
+ const c=e.target.closest('.card');if(!c)return;const it=items.find(i=>i.id===c.dataset.id);if(it)openForm(it)};
+for(const id of ['#listBody','#icards','#tileList'])$(id).addEventListener('click',openById);
+$('#tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;selTile=selTile===b.dataset.s?null:b.dataset.s;renderTiles()});
+$('#revBody').addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(!c)return;const it=items.find(i=>i.id===c.dataset.id);if(it){openForm(it);setTimeout(()=>$('#fRev').scrollIntoView({block:'start',behavior:'smooth'}),80)}});
+$('#dlist').addEventListener('click',e=>{
+ const v=e.target.closest('[data-ev]');if(v){const it=items.find(i=>i.id===v.dataset.ev);if(it)openForm(it);return}
+ const evs=e.target.closest('#evs');if(!evs||!canWrite||sel<START)return;
+ const y=e.clientY-evs.getBoundingClientRect().top,m=Math.min(1425,Number(evs.dataset.h0)*60+Math.floor(y/HH*60/15)*15);
+ openForm(null,sel,false,{time:fromMin(m),end:fromMin(Math.min(m+60,1439))});
+});
+$('#dlist').addEventListener('keydown',e=>{const v=e.target.closest('[data-ev]');if(v&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const it=items.find(i=>i.id===v.dataset.ev);if(it)openForm(it)}});
+$('#addTop').addEventListener('click',()=>{if(view==='ideje')openForm(null,'');else openForm(null,sel<START?START:sel)});
+$('#addDay').addEventListener('click',()=>openForm(null,sel));
+
+render();
+
+const setLive=(on,t)=>{$('#live').classList.toggle('on',on);$('#livet').textContent=t};
+const SEED=[{"id": "3x15k7b13prq8otaml7r", "data": {"cat": "video", "date": "2026-12-10", "title": "Trening teren 2", "status": "Moramo snimiti", "color": "", "platforms": [], "place": "", "time": "", "end": "", "who": "", "link": "", "caption": "", "note": "", "check": [], "media": [], "verz": []}}, {"id": "4fbp0if0sshz95yx1yrb", "data": {"cat": "grafika", "date": "2026-12-11", "title": "Grafika 2", "status": "Moramo snimiti", "color": "", "platforms": [], "place": "", "time": "", "end": "", "who": "", "link": "", "caption": "", "note": "", "check": [], "media": [], "verz": []}}, {"id": "7khk8tph59h6afuxg3cu", "data": {"cat": "grafika", "date": "2026-12-18", "title": "Grafika 4", "status": "Moramo snimiti", "color": "", "platforms": [], "place": "", "time": "", "end": "", "who": "", "link": "", "caption": "", "note": "", "check": [], "media": [], "verz": []}}, {"id": "92wn43ewu35h0btbj6q5", "data": {"cat": "ostalo", "date": "2026-12-05", "title": "UVOD 2(treneri)", "status": "Moramo snimiti", "color": "#ffffff", "platforms": [], "place": "", "time": "", "end": "", "who": "", "link": "", "caption": "", "note": "", "check": [], "media": [], "verz": []}}, {"id": "dejbgktfh5y29ri1we0v", "data": {"cat": "recap", "date": "2026-12-12", "title": "Recap tjedna 1", "status": "Moramo snimiti", "color": "", "platforms": [], "place": "", "time": "", "end": "", "who": "", "link": "", "caption": "", "note": "", "check": [], "media": [], "verz": []}}, {"id": "dqjk34h41plvkxfp0y48", "data": {"cat": "mentalitet", "date": "2026-12-07", "title": "Mentality 1", "status": "Moramo snimiti", "color": "", "platforms": [], "place": "", "time": "", "end": "", "who": "", "link": "", "caption": "", "note": "", "check": [], "media": [], "verz": []}}, {"id": "j1wyyygj88s55efbo8b1", "data": {"cat": "ostalo", "date": "2026-12-04", "title": "UVOD 1 (teaser FA)", "status": "Moramo snimiti", "color": "#ffffff", "platforms": [], "place": "", "time": "", "end": "", "who": "", "link": "", "caption": "", "note": "", "check": [], "media": [], "verz": []}}, {"id": "oip8gajmlav1uzpmzf63", "data": {"cat": "grafika", "date": "2026-12-09", "title": "Grafika 1", "status": "Moramo snimiti", "color": "", "platforms": [], "place": "", "time": "", "end": "", "who": "", "link": "", "caption": "", "note": "", "check": [], "media": [], "verz": []}}, {"id": "pwd2rmticnelpb40br23", "data": {"cat": "ostalo", "date": "2026-12-06", "title": "UVOD 3(uvjeti)", "status": "Moramo snimiti", "color": "#ffffff", "platforms": [], "place": "", "time": "", "end": "", "who": "", "link": "", "caption": "", "note": "", "check": [], "media": [], "verz": []}}, {"id": "qi7yufotk4n6l0nj8pvu", "data": {"cat": "grafika", "date": "2026-12-16", "title": "Grafika 3", "status": "Moramo snimiti", "color": "#111111", "platforms": [], "place": "", "time": "", "end": "", "who": "", "link": "", "caption": "", "note": "", "check": [], "media": [], "verz": []}}, {"id": "s07p63qa0yglh3ghqz3c", "data": {"cat": "zabava", "date": "2026-12-13", "title": "Challenge 1", "status": "Moramo snimiti", "color": "", "platforms": [], "place": "", "time": "", "end": "", "who": "", "link": "", "caption": "", "note": "", "check": [], "media": [], "verz": []}}, {"id": "tpmwzme6bkokdx23ttf6", "data": {"cat": "video", "date": "2026-12-08", "title": "Trening teren 1", "status": "Moramo snimiti", "color": "", "platforms": [], "place": "", "time": "", "end": "", "who": "", "link": "", "caption": "", "note": "", "check": [], "media": [], "verz": []}}, {"id": "wfb5rw31xtrx5n9i5tqf", "data": {"cat": "ostalo", "date": "2026-12-07", "title": "Hoxha teaser trening 1", "status": "Odobreno", "color": "", "platforms": ["Instagram", "TikTok"], "place": "Prava trava 1", "time": "", "end": "", "who": "", "link": "", "caption": "", "note": "Video ponovno učitati (bio je u staroj Claude verziji).", "check": [], "media": [], "verz": []}}];
+const AU=$('#auth');
+const panes=['aLoad','aLogin','aReg','aVerify','aPending','aSetup'];
+const showAuth=pane=>{AU.classList.remove('hide');for(const p of panes)$('#'+p).classList.toggle('hide',p!==pane);$('#aErr').textContent='';$('#aOk').textContent=''};
+const hideAuth=()=>AU.classList.add('hide');
+const AERR={'auth/invalid-credential':'Pogrešan e-mail ili lozinka.','auth/wrong-password':'Pogrešan e-mail ili lozinka.','auth/user-not-found':'Pogrešan e-mail ili lozinka.','auth/invalid-login-credentials':'Pogrešan e-mail ili lozinka.','auth/email-already-in-use':'Taj e-mail već ima račun. Prijavi se.','auth/weak-password':'Lozinka mora imati najmanje 6 znakova.','auth/invalid-email':'E-mail nije ispravan.','auth/too-many-requests':'Previše pokušaja. Pričekaj par minuta.','auth/network-request-failed':'Nema veze s internetom.','auth/missing-password':'Upiši lozinku.','auth/operation-not-allowed':'U Firebaseu nije uključena prijava e-mailom i lozinkom (vidi upute, korak 2).'};
+const aErr=e=>{$('#aErr').textContent=AERR[e&&e.code]||('Greška: '+((e&&e.message)||'pokušaj ponovno'))};
+const fbOk=!!(CFG.firebase&&CFG.firebase.apiKey&&!/UPISI/.test(CFG.firebase.apiKey)&&window.firebase);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(!fbOk){showAuth('aSetup');setLive(false,'Nije povezano')}
+else{
+ firebase.initializeApp(CFG.firebase);
+ const auth=firebase.auth();auth.languageCode='hr';
+ const fdb=firebase.firestore();
+ try{fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
+ let st=null;try{if(CFG.storage)st=firebase.storage()}catch(e){st=null}
+ const adminEmail=String(CFG.adminEmail||'').toLowerCase().trim();
+ let unsubs=[],me=null,isAdmin=false,teamEmails=[],T=null;
+ user={profiles:async ids=>Object.fromEntries([].concat(ids).map(i=>[i,{name:nameOf(i)}]))};
+ if(st)assets={
+  upload:async f=>{const clean=f.name.replace(/[^A-Za-z0-9._-]/g,'_').slice(-80);const path=`mediji/${Date.now()}_${Math.random().toString(36).slice(2,8)}_${clean}`;const ref=st.ref(path);await ref.put(f,{contentType:f.type||'application/octet-stream'});return {id:path,url:await ref.getDownloadURL(),contentType:f.type,sizeBytes:f.size}},
+  delete:async id=>{await st.ref(id).delete()}};
+ $('#maxHint').textContent=`Do ${MAXMB} MB po datoteci.`;
+ const stopData=()=>{clearTimeout(T);for(const u of unsubs)try{u()}catch(e){}unsubs=[];col=null;lcol=null;items=[];links=[];render()};
+ function renderTeam(){
+  const byEmail={};for(const v of Object.values(NM))if(v&&v.email)byEmail[v.email]=v.name;
+  const list=[adminEmail,...teamEmails.filter(e=>e!==adminEmail)];
+  $('#teamList').innerHTML=list.map(em=>{const nm=byEmail[em];const sub=em===adminEmail?('Admin'+(nm?' · '+nm:'')):(nm||'Još se nije registrirao/la');
+   return `<div class="tm"><span>${esc(em)}<small>${esc(sub)}</small></span>${em===adminEmail?'':`<button type="button" class="x" data-rm="${esc(em)}" aria-label="Ukloni">×</button>`}</div>`}).join('');
+ }
+ const startData=()=>{
+  stopData();
+  col=fdb.collection('stavke');lcol=fdb.collection('linkovi');
+  T=setTimeout(()=>{setMsg('Podaci se još učitavaju. Provjeri internetsku vezu.');setLive(false,'Nema veze')},10000);
+  let seeded=false;
+  const fail=e=>{clearTimeout(T);if(e&&e.code==='permission-denied'){stopData();$('#pEmail').textContent=me?me.email:'';showAuth('aPending');return}setLive(false,'Veza prekinuta');setMsg('Veza je prekinuta. Osvježi aplikaciju.')};
+  unsubs.push(col.onSnapshot({includeMetadataChanges:true},s=>{
+   if(!s.metadata.fromCache){clearTimeout(T);setMsg('');setLive(true,'Uživo')}else if(!navigator.onLine)setLive(false,'Offline');
+   items=s.docs.filter(d=>d.exists).map(d=>norm(d.id,d.data()||{}));
+   if(!s.metadata.fromCache&&!seeded){seeded=true;$('#seedBox').classList.toggle('hide',!(isAdmin&&s.empty&&SEED.length));$('#seedN').textContent=SEED.length}
+   if(items.length)$('#seedBox').classList.add('hide');
+   render();
+  },fail));
+  unsubs.push(lcol.onSnapshot(s=>{links=s.docs.filter(d=>d.exists).map(d=>normL(d.id,d.data()||{}));render()},fail));
+  unsubs.push(fdb.collection('korisnici').onSnapshot(s=>{for(const d of s.docs)NM[d.id]=d.data()||{};if(!$('#teamScrim').classList.contains('hide'))renderTeam()},()=>{}));
+  if(isAdmin)unsubs.push(fdb.collection('postavke').doc('tim').onSnapshot(d=>{const x=d.exists?d.data():null;teamEmails=((x&&x.emails)||[]).filter(v=>typeof v==='string');renderTeam()},()=>{}));
+ };
+ const handle=async u=>{
+  if(!u){me=null;stopData();showAuth('aLogin');$('#meName').textContent='';return}
+  if(!u.emailVerified){$('#vEmail').textContent=u.email;showAuth('aVerify');return}
+  try{await u.getIdToken(true)}catch(e){}
+  me={uid:u.uid,email:(u.email||'').toLowerCase(),name:u.displayName||''};
+  isAdmin=!!adminEmail&&me.email===adminEmail;
+  myId=u.uid;canWrite=true;
+  $('#meName').textContent=me.name||me.email;$('#teamBtn').classList.toggle('hide',!isAdmin);
+  try{await fdb.collection('korisnici').doc(u.uid).set({name:me.name||me.email.split('@')[0],email:me.email},{merge:true})}catch(e){}
+  hideAuth();startData();
+ };
+ showAuth('aLoad');
+ auth.onAuthStateChanged(handle);
+ $('#aLogin').addEventListener('submit',async e=>{e.preventDefault();try{await auth.signInWithEmailAndPassword($('#lgEmail').value.trim(),$('#lgPass').value)}catch(err){aErr(err)}});
+ $('#aReg').addEventListener('submit',async e=>{e.preventDefault();
+  try{const c=await auth.createUserWithEmailAndPassword($('#rgEmail').value.trim(),$('#rgPass').value);
+   await c.user.updateProfile({displayName:$('#rgName').value.trim()});
+   await c.user.sendEmailVerification();$('#vEmail').textContent=c.user.email;showAuth('aVerify')}catch(err){aErr(err)}});
+ $('#forgot').addEventListener('click',async()=>{const em=$('#lgEmail').value.trim();if(!em){$('#aErr').textContent='Upiši e-mail pa dodirni ponovno.';return}
+  try{await auth.sendPasswordResetEmail(em);$('#aErr').textContent='';$('#aOk').textContent='Poslali smo e-mail za novu lozinku.'}catch(err){aErr(err)}});
+ for(const b of document.querySelectorAll('[data-go]'))b.addEventListener('click',()=>showAuth(b.dataset.go));
+ $('#vDone').addEventListener('click',async()=>{const u=auth.currentUser;if(!u)return;try{await u.reload();if(auth.currentUser.emailVerified)handle(auth.currentUser);else $('#aErr').textContent='E-mail još nije potvrđen. Otvori poveznicu iz e-maila.'}catch(err){aErr(err)}});
+ $('#vResend').addEventListener('click',async()=>{try{await auth.currentUser.sendEmailVerification();$('#aOk').textContent='Poslano ponovno.'}catch(err){aErr(err)}});
+ $('#pRetry').addEventListener('click',()=>{const u=auth.currentUser;if(u)handle(u)});
+ const out=async()=>{try{await auth.signOut()}catch(e){}};
+ for(const b of document.querySelectorAll('[data-out]'))b.addEventListener('click',out);
+ $('#outBtn').addEventListener('click',out);
+ $('#teamBtn').addEventListener('click',()=>{renderTeam();$('#teamErr').textContent='';$('#teamScrim').classList.remove('hide')});
+ $('#teamClose').addEventListener('click',()=>$('#teamScrim').classList.add('hide'));
+ $('#teamScrim').addEventListener('click',e=>{if(e.target.id==='teamScrim')$('#teamScrim').classList.add('hide')});
+ $('#teamForm').addEventListener('submit',async e=>{e.preventDefault();const em=$('#teamIn').value.trim().toLowerCase();if(!em)return;
+  try{await fdb.collection('postavke').doc('tim').set({emails:firebase.firestore.FieldValue.arrayUnion(em)},{merge:true});$('#teamIn').value=''}catch(err){$('#teamErr').textContent=errText(err)}});
+ $('#teamList').addEventListener('click',async e=>{const b=e.target.closest('[data-rm]');if(!b)return;
+  if(b.dataset.arm!=='1'){b.dataset.arm='1';b.classList.add('arm');b.textContent='Ukloni?';return}
+  try{await fdb.collection('postavke').doc('tim').set({emails:firebase.firestore.FieldValue.arrayRemove(b.dataset.rm)},{merge:true})}catch(err){$('#teamErr').textContent=errText(err)}});
+ $('#seedBtn').addEventListener('click',async()=>{if(!col)return;const b=$('#seedBtn');b.disabled=true;b.textContent='Uvozim…';
+  try{const batch=fdb.batch();for(const it of SEED)batch.set(col.doc(it.id),{...it.data,updatedBy:myId,updatedAt:Date.now()});await batch.commit();$('#seedBox').classList.add('hide')}
+  catch(err){b.disabled=false;b.textContent='Uvezi';setMsg(errText(err))}});
+ window.addEventListener('online',()=>setLive(true,'Uživo'));
+ window.addEventListener('offline',()=>setLive(false,'Offline'));
+}
+
+}
+</script>
+</body>
+</html>

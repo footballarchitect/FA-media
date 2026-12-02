@@ -376,6 +376,11 @@ details.more2 .f{margin-top:4px}
 @media (max-width:600px){.f{grid-template-columns:1fr}.cats{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:no-preference){.cell{transition:background .15s}}
 .tlink{color:inherit;text-decoration:underline;word-break:break-all;font-weight:600}
+.pushbar{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--black);border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.pushbar>div{flex:1;display:flex;flex-direction:column;gap:2px;font-size:13.5px}.pushbar b{font-size:15px}
+.pushbar #pushX{font-size:20px;padding:4px 10px}
+.pmsg{font-size:12.5px;color:var(--pink);font-weight:600;margin:0 8px 6px}.pmsg:empty{display:none}
+.pushb{margin:8px 8px 6px;width:calc(100% - 16px)}
 </style>
 </head>
 <body>
@@ -406,6 +411,7 @@ details.more2 .f{margin-top:4px}
 
 <main><div class="wrap">
  <p class="msg" id="msg" role="status"></p>
+ <div class="pushbar hide" id="pushBar"><div><b>Obavijesti na mobitel</b><span>Poruke iz chata i posebna obavijest kad te netko označi s @, i broj na ikoni.</span><span id="pushBarMsg" class="pmsg"></span></div><button class="btn pk" id="pushBtn" type="button">Uključi</button><button class="ghost" id="pushX" type="button" aria-label="Zatvori">×</button></div>
  <div class="seed hide" id="seedBox"><span>Uvezi stavke iz stare (Claude) verzije aplikacije: <b id="seedN"></b> stavki.</span><button class="pk" id="seedBtn">Uvezi</button></div>
 
  <section class="panel stat" aria-labelledby="stT">
@@ -1068,7 +1074,7 @@ $('#fRevFile').addEventListener('change',async e=>{
  if(f.size>MAXMB*1024*1024){$('#fRevErr').textContent=`Datoteka je veća od ${MAXMB} MB. Pošalji link (Drive, iCloud, WeTransfer).`;return}
  $('#fRevFileN').textContent='Učitavam '+f.name+'…';$('#fRevSend').disabled=true;
  try{const r=await assets.upload(f);revPending={id:r.id,u:r.url,n:f.name.slice(0,120),t:r.contentType||f.type||''};$('#fRevFileN').textContent='Spremno: '+f.name}
- catch(err){$('#fRevFileN').textContent='';$('#fRevErr').textContent='Učitavanje nije uspjelo. Pokušaj ponovno ili pošalji link.'}
+ catch(err){$('#fRevFileN').textContent='';$('#fRevErr').textContent=err&&/Prostor za videe/.test(err.message||'')?err.message:'Učitavanje nije uspjelo. Pokušaj ponovno ili pošalji link.'}
  $('#fRevSend').disabled=false;
 });
 $('#fRevSend').addEventListener('click',async()=>{
@@ -1098,7 +1104,7 @@ $('#fFile').addEventListener('change',async e=>{
   const forId=editing;
   try{const r=await assets.upload(f);
    if(editing===forId){fMedia.push({id:r.id,u:r.url,n:f.name.slice(0,120),t:r.contentType||f.type||'',s:r.sizeBytes||f.size});renderMedia();await saveMedia()}}
-  catch(err){msg.textContent=`„${f.name}” nije učitan. ${err&&err.message?'':'Provjeri vezu i pokušaj ponovno.'}`.trim();if(err&&err.message)msg.textContent+=' ('+err.message+')'}
+  catch(err){if(err&&/Prostor za videe/.test(err.message||'')){msg.textContent=err.message;uploading--;break}msg.textContent=`„${f.name}” nije učitan. ${err&&err.message?'':'Provjeri vezu i pokušaj ponovno.'}`.trim();if(err&&err.message)msg.textContent+=' ('+err.message+')'}
   uploading--;
  }
  $('#fUpl').firstChild.textContent='+ Dodaj video ili sliku';if(!uploading)$('#fSave').disabled=false;
@@ -1308,7 +1314,9 @@ else{
  let unsubs=[],me=null,isAdmin=false,teamEmails=[],T=null;
  user={profiles:async ids=>Object.fromEntries([].concat(ids).map(i=>[i,{name:nameOf(i)}]))};
  if(st)assets={
-  upload:async f=>{const clean=f.name.replace(/[^A-Za-z0-9._-]/g,'_').slice(-80);const path=`mediji/${Date.now()}_${Math.random().toString(36).slice(2,8)}_${clean}`;const ref=st.ref(path);await ref.put(f,{contentType:f.type||'application/octet-stream'});return {id:path,url:await ref.getDownloadURL(),contentType:f.type,sizeBytes:f.size}},
+  upload:async f=>{const LIM=(Number(CFG.storageLimitGB)||20)*1073741824;let used=0;try{const k=await fdb.collection('postavke').doc('kvota').get();used=k.exists?Number(k.data().bytes)||0:0}catch(e){}
+   if(used+f.size>=LIM)throw new Error(`Prostor za videe je pun (${Math.round(used/1073741824*10)/10} od ${CFG.storageLimitGB||20} GB). Tako trošak ostaje ispod 5 € mjesečno. Obriši stare videe ili pošalji link.`);
+   const clean=f.name.replace(/[^A-Za-z0-9._-]/g,'_').slice(-80);const path=`mediji/${Date.now()}_${Math.random().toString(36).slice(2,8)}_${clean}`;const ref=st.ref(path);await ref.put(f,{contentType:f.type||'application/octet-stream'});return {id:path,url:await ref.getDownloadURL(),contentType:f.type,sizeBytes:f.size}},
   delete:async id=>{await st.ref(id).delete()}};
  $('#maxHint').textContent=`Do ${MAXMB} MB po datoteci.`;
  const stopData=()=>{clearTimeout(T);for(const u of unsubs)try{u()}catch(e){}unsubs=[];col=null;lcol=null;items=[];links=[];render()};
@@ -1344,7 +1352,41 @@ else{
  window.__notify=async(ments,where,text,itemId,itemTitle)=>{for(const to of ments){if(to===myId)continue;try{await fdb.collection('obavijesti').doc().set({to,from:myId,type:'mention',where,text:text.slice(0,300),itemId:itemId||'',itemTitle:itemTitle||'',at:Date.now(),read:false})}catch(e){}}};
  function badge(){const unreadChat=chatMsgs.filter(m=>m.by!==myId&&m.at>chatSeen&&!m.deleted).length;const unreadN=notes.filter(n=>!n.read).length;
   const cN=$('#chatN');cN.textContent=unreadChat;cN.classList.toggle('hide',!unreadChat);
-  const bN=$('#bellN');bN.textContent=unreadChat+unreadN;bN.classList.toggle('hide',!(unreadChat+unreadN))}
+  const bN=$('#bellN');bN.textContent=unreadChat+unreadN;bN.classList.toggle('hide',!(unreadChat+unreadN));
+  try{const n=unreadChat+unreadN;if(navigator.setAppBadge)(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}catch(e){}
+  if(!unreadChat&&navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>r&&r.getNotifications&&r.getNotifications({tag:'fa-chat'})).then(l=>{for(const x of l||[])x.close()}).catch(()=>{})}
+ // ---- push obavijesti na mobitel
+ const PUSH_OK='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&location.protocol==='https:';
+ const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+ const b64u=x=>{const p='='.repeat((4-x.length%4)%4),r=atob((x+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
+ async function pushKey(){const ref=fdb.collection('postavke').doc('push');const s0=await ref.get();if(s0.exists&&s0.data().publicKey)return s0.data().publicKey;
+  await fdb.collection('pushInit').doc().set({by:myId,at:Date.now()});
+  return await new Promise((res,rej)=>{let u=()=>{};const t=setTimeout(()=>{u();rej(new Error('Dodatak za obavijesti još nije postavljen u Firebaseu.'))},60000);
+   u=ref.onSnapshot(d=>{if(d.exists&&d.data().publicKey){clearTimeout(t);u();res(d.data().publicKey)}},e=>{clearTimeout(t);rej(e)})})}
+ async function saveSub(sub){const j=JSON.parse(JSON.stringify(sub));const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(j.endpoint));
+  const id=[...new Uint8Array(h)].slice(0,16).map(b=>b.toString(16).padStart(2,'0')).join('');
+  await fdb.collection('korisnici').doc(myId).collection('push').doc(id).set({sub:j,at:Date.now(),ua:navigator.userAgent.slice(0,200)})}
+ function pushState(){if(!PUSH_OK)return isIOS&&!standalone?'home':'no';return Notification.permission==='granted'?(localStorage.getItem('fa_push_'+myId)?'on':'off'):Notification.permission==='denied'?'denied':'off'}
+ async function enablePush(){const out={set textContent(t){for(const id of ['#pushMsg','#pushBarMsg']){const e=$(id);if(e)e.textContent=t}}};
+  if(!PUSH_OK){out.textContent=isIOS&&!standalone?'Otvori aplikaciju s ikone na početnom zaslonu i tamo uključi obavijesti.':'Ovaj preglednik ne podržava obavijesti.';return}
+  let perm;try{perm=await Notification.requestPermission()}catch(e){perm=Notification.permission}
+  if(perm!=='granted'){out.textContent='Obavijesti nisu dopuštene. Uključi ih u Postavke → Obavijesti → FA media.';return}
+  out.textContent='Uključujem…';
+  try{const reg=await navigator.serviceWorker.ready;const key=await pushKey();
+   let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)});
+   await saveSub(sub);try{localStorage.setItem('fa_push_'+myId,'1')}catch(e){}out.textContent='Obavijesti su uključene na ovom uređaju.';renderPushBar();toast('Obavijesti uključene','Dobit ćeš obavijest za chat i posebnu kad te netko označi s @.','')}
+  catch(err){out.textContent='Nije uspjelo: '+(err&&err.message?err.message:'pokušaj ponovno.')}}
+ async function refreshPush(){if(!PUSH_OK||Notification.permission!=='granted')return;try{const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();if(sub){await saveSub(sub);localStorage.setItem('fa_push_'+myId,'1')}else localStorage.removeItem('fa_push_'+myId)}catch(e){}renderPushBar()}
+ function renderPushBar(){const st=pushState(),bar=$('#pushBar');let dis=false;try{dis=!!localStorage.getItem('fa_pushX_'+myId)}catch(e){}
+  bar.classList.toggle('hide',!(st==='off'&&!dis));
+  const b=$('#pushBtn2');if(b){b.textContent=st==='on'?'Obavijesti na ovom uređaju: uključene ✓':'Uključi obavijesti na mobitel';b.disabled=st==='on'}}
+ $('#pushBtn').addEventListener('click',()=>enablePush());
+ $('#pushX').addEventListener('click',()=>{try{localStorage.setItem('fa_pushX_'+myId,'1')}catch(e){}renderPushBar()});
+ function handleOpen(href){let q;try{q=new URL(href,location.href).searchParams}catch(e){return}const o=q.get('open');if(!o)return;
+  if(o==='chat')openChat();else if(o==='item'){const id=q.get('id');let n=0;const go=()=>{const it=items.find(i=>i.id===id);if(it)openForm(it);else if(++n<10)setTimeout(go,700)};go()}
+  try{history.replaceState(null,'',location.pathname)}catch(e){}}
+ if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.open)handleOpen(e.data.open)});
  function markSeen(){chatSeen=Date.now();try{localStorage.setItem(seenKey(),String(chatSeen))}catch(e){}fdb.collection('korisnici').doc(myId).set({chatSeen},{merge:true}).catch(()=>{});badge()}
  let armedMsg=null;
  function renderChat(){
@@ -1365,6 +1407,8 @@ else{
  }
  function renderBell(){
   const pnl=$('#bellPanel');pnl.innerHTML='';
+  const pb=document.createElement('button');pb.type='button';pb.id='pushBtn2';pb.className='btn pushb';pb.addEventListener('click',e=>{e.stopPropagation();enablePush()});const pm=document.createElement('p');pm.id='pushMsg';pm.className='pmsg';
+  if(pushState()!=='no')pnl.append(pb,pm);if(pushState()==='home')pm.textContent='Za obavijesti otvori aplikaciju s ikone na početnom zaslonu.';if(pushState()==='denied')pm.textContent='Obavijesti su isključene. Uključi ih u Postavke → Obavijesti → FA media.';renderPushBar();
   const h1=document.createElement('h5');h1.textContent='Označili su te';pnl.append(h1);
   const ns=notes.slice().sort((a,b)=>b.at-a.at).slice(0,30);
   if(!ns.length){const p=document.createElement('p');p.className='empty';p.style.margin='0 8px 8px';p.textContent='Nema oznaka.';pnl.append(p)}
@@ -1398,7 +1442,8 @@ else{
  function startSocial(){
   chatFirst=true;notesFirst=true;try{chatSeen=Number(localStorage.getItem(seenKey()))||0}catch(e){chatSeen=0}
   if(NM[myId]&&NM[myId].chatSeen>chatSeen)chatSeen=NM[myId].chatSeen;
-  $('#chatFab').classList.remove('hide');
+  $('#chatFab').classList.remove('hide');renderPushBar();
+  if(assets)unsubs.push(fdb.collection('postavke').doc('kvota').onSnapshot(d=>{const gb=d.exists?(Number(d.data().bytes)||0)/1073741824:0;$('#maxHint').textContent=`Do ${MAXMB} MB po datoteci · iskorišteno ${gb<0.1?gb.toFixed(2):gb.toFixed(1)} od ${CFG.storageLimitGB||20} GB.`},()=>{}));refreshPush();setTimeout(()=>handleOpen(location.href),300);
   unsubs.push(fdb.collection('chat').orderBy('at','desc').limit(300).onSnapshot(s=>{
    syncRaw('chat',s.docs);
    const fresh=chatFirst?[]:s.docChanges().filter(c=>c.type==='added').map(c=>c.doc);

@@ -1,0 +1,9 @@
+{
+  "functions": {
+    "source": ".",
+    "runtime": "nodejs22",
+    "ignore": ["**/*.png", "**/*.html", "**/*.txt", "sw.js", "config.js", "manifest.webmanifest", "deploy.yml", ".github/**", ".git/**", "**/node_modules/**", "**/.*"]
+  },
+  "firestore": { "rules": "firestore.rules" },
+  "storage": { "rules": "storage.rules" }
+}

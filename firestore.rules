@@ -1,0 +1,57 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function verified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function isAdmin() {
+      return verified() && request.auth.token.email.lower() == 'franevojkovic88@gmail.com';
+    }
+    function member() {
+      return isAdmin() || (verified() &&
+        exists(/databases/$(database)/documents/postavke/tim) &&
+        request.auth.token.email.lower() in get(/databases/$(database)/documents/postavke/tim).data.emails);
+    }
+
+    match /postavke/tim {
+      allow read: if member();
+      allow write: if isAdmin();
+    }
+    match /korisnici/{uid} {
+      allow read: if member();
+      allow write: if verified() && request.auth.uid == uid;
+      match /push/{sid} {
+        allow read, delete: if verified() && request.auth.uid == uid;
+        allow create, update: if member() && request.auth.uid == uid;
+      }
+    }
+    match /postavke/push {
+      allow read: if member();
+    }
+    match /postavke/kvota {
+      allow read: if member();
+    }
+    match /pushInit/{id} {
+      allow create: if member() && request.resource.data.by == request.auth.uid;
+    }
+    match /stavke/{id} {
+      allow read, write: if member();
+      match /komentari/{cid} {
+        allow read, create: if member();
+        allow update, delete: if member() && (resource.data.by == request.auth.uid || isAdmin());
+      }
+    }
+    match /linkovi/{id} {
+      allow read, write: if member();
+    }
+    match /chat/{id} {
+      allow read: if member();
+      allow create: if member() && request.resource.data.by == request.auth.uid;
+      allow update: if member() && (resource.data.by == request.auth.uid || isAdmin());
+    }
+    match /obavijesti/{id} {
+      allow create: if member() && request.resource.data.from == request.auth.uid;
+      allow read, update, delete: if member() && resource.data.to == request.auth.uid;
+    }
+  }
+}

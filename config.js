@@ -17,9 +17,12 @@ window.FA_CONFIG = {
   // 2) Tvoj e-mail. Samo taj račun može dodavati suradnike (gumb "Tim").
   adminEmail: "franevojkovic88@gmail.com",
 
-  // 3) Upload videa i slika u aplikaciju.
-  //    Ostavi false dok u Firebaseu ne uključiš Storage (Blaze plan, vidi upute, korak 9).
-  storage: false,
+  // 3) Upload videa i slika u aplikaciju (Firebase Storage, Blaze plan).
+  storage: true,
+
+  // Ukupno najviše GB za videe i slike. Kad se napuni, upload se zaustavi,
+  // da trošak ostane ispod 5 € mjesečno. (Isti broj stoji i u storage.rules.)
+  storageLimitGB: 20,
 
   // 4) Najveća veličina jedne datoteke u MB.
   maxMB: 100

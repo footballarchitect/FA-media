@@ -1,0 +1,23 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function verified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function member() {
+      return verified() && (
+        request.auth.token.email.lower() == 'franevojkovic88@gmail.com' ||
+        request.auth.token.email.lower() in firestore.get(/databases/(default)/documents/postavke/tim).data.emails);
+    }
+    // ukupno najviše 20 GB (da trošak ostane ispod 5 € mjesečno)
+    function underQuota() {
+      return !firestore.exists(/databases/(default)/documents/postavke/kvota) ||
+        firestore.get(/databases/(default)/documents/postavke/kvota).data.bytes + request.resource.size < 20 * 1024 * 1024 * 1024;
+    }
+    match /mediji/{file} {
+      allow read: if member();
+      allow create, update: if member() && request.resource.size < 100 * 1024 * 1024 && underQuota();
+      allow delete: if member();
+    }
+  }
+}

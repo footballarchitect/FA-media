@@ -1,0 +1,12 @@
+{
+  "name": "fa-media-push",
+  "private": true,
+  "description": "FA media – obavijesti na mobitel (Firebase Functions). Ne mijenjati ručno.",
+  "main": "push.js",
+  "engines": { "node": "22" },
+  "dependencies": {
+    "firebase-admin": "^12.7.0",
+    "firebase-functions": "^6.1.0",
+    "web-push": "^3.6.7"
+  }
+}

@@ -189,7 +189,7 @@ h3{font:700 20px/1.15 Montserrat,sans-serif;margin:0}
 .fc .mv button:disabled{opacity:.35}
 .hide{display:none!important}
 .foot{color:var(--mute);font-size:13px;margin-top:18px}
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px;z-index:10}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px;z-index:25}
 .dlg{background:#fff;border-radius:16px;width:min(600px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .dlg h3{font-size:24px;margin-bottom:14px}
 .lab{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 6px}
@@ -279,6 +279,7 @@ details.more2 .f{margin-top:4px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .acts div{display:flex;gap:8px;margin-left:auto}
 .btn{height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:600}
+.btn:disabled{opacity:.4}
 .btn.pri{background:var(--black);border-color:var(--black);color:#fff}
 .btn.del{border-color:var(--red);color:var(--red)}
 .btn.del.arm{background:var(--red);color:#fff}
@@ -309,6 +310,54 @@ details.more2 .f{margin-top:4px}
 .seed{background:#fff;border:2px dashed var(--pink);border-radius:12px;padding:12px 14px;margin:0 0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .tm{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
 .tm span{flex:1;overflow-wrap:anywhere}.tm small{display:block;color:var(--mute)}
+.bellwrap{position:relative}
+.me .ghost b,.fab b{background:var(--pink);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;margin-left:6px}
+.me .ghost:disabled{opacity:.35}
+.bellp{position:absolute;right:0;top:46px;width:min(360px,92vw);max-height:70vh;overflow:auto;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35);z-index:25;padding:8px}
+.bellp h5{font:700 15px/1.2 Montserrat,sans-serif;margin:8px 8px 6px}
+.nt{display:block;width:100%;text-align:left;border:0;background:#fff;border-radius:10px;padding:10px;margin-bottom:4px;cursor:pointer}
+.nt:hover{background:var(--bg)}
+.nt.unread{background:#fff5f7}
+.nt.ment{border-left:4px solid var(--pink)}
+.nt b{display:block;font-size:14px}.nt span{display:block;font-size:13.5px;color:var(--mute);overflow-wrap:anywhere}
+.nt small{font-size:12px;color:var(--mute)}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:9;height:54px;padding:0 20px;border:0;border-radius:99px;background:var(--black);color:#fff;font-weight:700;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:inline-flex;align-items:center;gap:6px}
+.fab svg{width:22px;height:22px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:#fff;z-index:20;box-shadow:-10px 0 40px rgba(0,0,0,.25);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.drawer header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--black);color:#fff}
+.drawer header h3{color:#fff}
+.drawer header h3{flex:1}.drawer header{gap:8px}.drawer header button:disabled{opacity:.35}
+.drawer header button{height:40px;padding:0 14px;border-radius:10px;border:1.5px solid #444;background:transparent;color:#fff;font-weight:600}
+.chatlist{flex:1;overflow-y:auto;padding:10px 12px;background:var(--bg)}
+.dsep{text-align:center;margin:14px 0 8px}
+.dsep span{display:inline-block;font-size:12px;font-weight:700;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.dsep span::first-letter{text-transform:uppercase}
+.msg2{max-width:82%;margin:4px 0;display:flex;flex-direction:column}
+.msg2.mine{margin-left:auto;align-items:flex-end}
+.bub{border-radius:14px;padding:8px 11px;background:#fff;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+.mine .bub{background:var(--black);color:#fff;border-color:var(--black)}
+.bub.tome{box-shadow:0 0 0 2px var(--pink)}
+.bub.del{font-style:italic;color:var(--mute);background:transparent}
+.mine .bub.del{color:#999;background:transparent;border-color:var(--line)}
+.mmeta{font-size:11.5px;color:var(--mute);margin:2px 4px;display:flex;gap:6px;align-items:center}
+.mmeta button{border:0;background:none;color:var(--mute);font-size:12px;font-weight:700;padding:2px 4px;cursor:pointer}
+.mmeta button.arm{color:var(--red)}
+.mention{color:var(--pink);font-weight:700}
+.mine .mention{color:#ff8fa8}
+.chatform{display:flex;gap:8px;padding:10px 12px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff;position:relative}
+.chatform textarea{flex:1;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:12px;min-height:44px;max-height:120px;resize:none;color:var(--ink)}
+.chatform .pk{align-self:flex-end}
+.mpick{position:absolute;left:12px;right:12px;bottom:100%;margin-bottom:6px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);max-height:220px;overflow:auto;z-index:30}
+.mpick.inline{position:static;margin:6px 0 0}
+.mpick button{display:block;width:100%;text-align:left;border:0;background:#fff;padding:10px 12px;font-size:15px;cursor:pointer}
+.mpick button:hover,.mpick button.on{background:var(--pinkSoft)}
+.cmx{border:0;background:none;color:var(--mute);font-size:12px;font-weight:700;margin-left:6px;cursor:pointer}
+.cmx.arm{color:var(--red)}
+.toasts{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:40;display:grid;gap:8px;max-width:min(380px,calc(100vw - 100px))}
+.toast{background:var(--black);color:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:14px;cursor:pointer;border-left:5px solid #555;overflow-wrap:anywhere}
+.toast.ment{border-left-color:var(--pink)}
+.toast b{display:block}
+@media (prefers-reduced-motion:no-preference){.toast{animation:tin .25s ease-out}@keyframes tin{from{transform:translateY(10px);opacity:0}}}
 @media (max-width:980px){.layout{grid-template-columns:1fr}}
 @media (max-width:700px){.head{flex-wrap:wrap;gap:12px}.head>div:not(.me){flex:1 1 0}.me{width:100%;margin-left:0;justify-content:flex-start}.me #meName{flex:1}}
 @media (max-width:700px){
@@ -330,7 +379,7 @@ details.more2 .f{margin-top:4px}
   <img src="logo.png" alt="Football Architect logo">
   <div><h1>Football Architect <span>media</span></h1>
   <div class="live" id="live"><i></i><span id="livet">Povezivanje…</span></div></div>
-  <div class="me"><span id="meName"></span><button class="ghost hide" id="teamBtn">Tim</button><button class="ghost" id="outBtn">Odjava</button></div>
+  <div class="me"><span id="meName"></span><button class="ghost" id="undoBtn" disabled title="Poništi tvoju zadnju promjenu">↶ Natrag</button><span class="bellwrap"><button class="ghost" id="bellBtn">Obavijesti<b id="bellN" class="hide"></b></button><div class="bellp hide" id="bellPanel"></div></span><button class="ghost hide" id="teamBtn">Tim</button><button class="ghost" id="outBtn">Odjava</button></div>
  </div>
  <div class="bar">
   <div class="nav" id="mnav">
@@ -484,8 +533,9 @@ details.more2 .f{margin-top:4px}
    <div class="cmts hide" id="fCmts">
     <p class="lab">Komentari tima</p>
     <div id="fCmList"></div>
+    <div class="mpick inline hide" id="cmPick"></div>
     <div class="cladd cmadd"><textarea id="fCmIn" maxlength="2000" rows="2" placeholder="Napiši ili izdiktiraj komentar…"></textarea><button type="button" class="mini" id="fCmAdd">Pošalji</button></div>
-    <span class="hint">Umjesto tipkanja dodirni mikrofon na tipkovnici mobitela ili iPada i izgovori komentar. Tekst se upiše sam.</span>
+    <span class="hint">Upiši @ da označiš člana tima. Umjesto tipkanja možeš dodirnuti mikrofon na tipkovnici i izgovoriti komentar.</span>
    </div>
   </div>
   <datalist id="whoList"></datalist>
@@ -494,6 +544,7 @@ details.more2 .f{margin-top:4px}
   <div class="acts">
    <button type="button" class="btn del hide" id="fDel">Obriši</button>
    <button type="button" class="btn hide" id="fDup">Dupliciraj</button>
+   <button type="button" class="btn" id="undoBtn3" disabled>↶ Natrag</button>
    <div><button type="button" class="btn" id="fCancel">Odustani</button><button type="submit" class="btn pri" id="fSave">Spremi</button></div>
   </div>
  </form>
@@ -557,6 +608,16 @@ details.more2 .f{margin-top:4px}
  </div>
 </div>
 
+<button class="fab hide" id="chatFab" aria-label="Chat tima"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Chat<b id="chatN" class="hide"></b></button>
+<aside class="drawer hide" id="chat" aria-labelledby="chatT">
+ <header><h3 id="chatT">Chat tima</h3><button type="button" id="undoBtn2" disabled>↶ Natrag</button><button type="button" id="chatClose">Zatvori</button></header>
+ <div class="chatlist" id="chatList"></div>
+ <form class="chatform" id="chatForm" autocomplete="off">
+  <textarea id="chatIn" maxlength="2000" rows="1" placeholder="Poruka… (@ za označavanje)"></textarea>
+  <button class="pk" type="submit">Pošalji</button>
+ </form>
+</aside>
+<div class="toasts" id="toasts" aria-live="polite"></div>
 <script src="config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -609,6 +670,37 @@ let items=[],links=[],view='mjesec',filter='sve',sel=TODAY<START?START:TODAY,wee
 let ym=[parse(sel).getFullYear(),parse(sel).getMonth()];
 const CFG=window.FA_CONFIG||{};const MAXMB=Number(CFG.maxMB)||100;const NM={};
 const nameOf=id=>(NM[id]&&NM[id].name)||'';
+const rawDocs={};const undoStack=[];
+const clone=o=>o==null?null:JSON.parse(JSON.stringify(o));
+function updUndo(){const n=undoStack.length;for(const id of ['#undoBtn','#undoBtn2','#undoBtn3']){const b=$(id);if(!b)continue;b.disabled=!n;b.textContent=n?`↶ Natrag (${n})`:'↶ Natrag';b.title=n?'Poništi: '+undoStack[n-1].label:'Nema tvojih promjena za poništiti'}}
+function U(ref,label,soft){const prev=Object.prototype.hasOwnProperty.call(rawDocs,ref.path)?clone(rawDocs[ref.path]):null;
+ const push=()=>{undoStack.push({ref,prev,label,soft:!!soft});if(undoStack.length>100)undoStack.shift();updUndo()};
+ return {set:async d=>{await ref.set(d);push()},update:async d=>{await ref.update(d);push()},delete:async()=>{await ref.delete();push()}}}
+function syncRaw(prefix,docs){for(const k of Object.keys(rawDocs))if(k.startsWith(prefix+'/')&&k.split('/').length===prefix.split('/').length+1)delete rawDocs[k];for(const d of docs)if(d.exists)rawDocs[prefix+'/'+d.id]=d.data()}
+function toast(title,text,cls,onClick){const t=document.createElement('div');t.className='toast'+(cls?' '+cls:'');const b=document.createElement('b');b.textContent=title;const sp=document.createElement('span');sp.textContent=text.length>120?text.slice(0,120)+'…':text;t.append(b,sp);
+ t.addEventListener('click',()=>{t.remove();onClick&&onClick()});$('#toasts').append(t);while($('#toasts').children.length>3)$('#toasts').firstChild.remove();setTimeout(()=>t.remove(),6000)}
+const people=()=>Object.entries(NM).filter(([id,v])=>v&&v.name&&id!==myId).map(([id,v])=>({id,name:v.name})).sort((a,b)=>a.name.localeCompare(b.name,'hr'));
+function mentionsIn(el,text){return [...(el._ment||new Set())].filter(id=>NM[id]&&text.includes('@'+NM[id].name))}
+function attachMention(el,picker){
+ el._ment=new Set();
+ const close=()=>{picker.classList.add('hide');picker.innerHTML=''};
+ const show=()=>{const pos=el.selectionStart||0,before=el.value.slice(0,pos),m=before.match(/(?:^|\s)@([^\s@]{0,30})$/u);
+  if(!m){close();return}
+  const q=m[1].toLowerCase(),list=people().filter(p=>p.name.toLowerCase().includes(q)).slice(0,8);
+  if(!list.length){close();return}
+  picker.innerHTML='';
+  for(const p of list){const b=document.createElement('button');b.type='button';b.textContent=p.name;
+   b.addEventListener('mousedown',e=>e.preventDefault());
+   b.addEventListener('click',()=>{const start=pos-m[1].length-1;el.value=el.value.slice(0,start)+'@'+p.name+' '+el.value.slice(pos);el._ment.add(p.id);const np=start+p.name.length+2;el.focus();el.setSelectionRange(np,np);close()});
+   picker.append(b)}
+  picker.classList.remove('hide')};
+ el.addEventListener('input',show);el.addEventListener('click',show);el.addEventListener('blur',()=>setTimeout(close,150));
+}
+function richText(text,ments){const frag=document.createDocumentFragment();const names=(ments||[]).map(id=>NM[id]&&NM[id].name).filter(Boolean).sort((a,b)=>b.length-a.length);
+ if(!names.length){frag.append(text);return frag}
+ const re=new RegExp('@('+names.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','g');let last=0,m;
+ while((m=re.exec(text))){frag.append(text.slice(last,m.index));const sp=document.createElement('span');sp.className='mention';sp.textContent=m[0];frag.append(sp);last=m.index+m[0].length}
+ frag.append(text.slice(last));return frag}
 let canWrite=true,col=null,lcol=null,user=null,myId=null,editing=null,armed=false,fCat='snimanje',fColor='',fCheck=[],armedLink=null,cmUnsub=null,dragId=null,assets=null,fMedia=[],armedMedia=null,uploading=0;
 
 $('#fStat').innerHTML=STATUS.map(s=>`<option>${s}</option>`).join('');
@@ -804,7 +896,7 @@ async function renderReview(){
 async function updVerz(fn,extra){
  const it=items.find(i=>i.id===editing);if(!it||!col)return false;
  const vz=it.verz.map(v=>({...v,media:v.media?{...v.media}:null}));fn(vz);
- try{await col.doc(it.id).update({verz:vz,...extra,updatedBy:myId,updatedAt:Date.now()});if(extra.status)$('#fStat').value=extra.status;return true}
+ try{await U(col.doc(it.id),'Montaža: '+it.title).update({verz:vz,...extra,updatedBy:myId,updatedAt:Date.now()});if(extra.status)$('#fStat').value=extra.status;return true}
  catch(err){$('#fRevErr').textContent=errText(err);return false}
 }
 function renderIdeas(){
@@ -847,17 +939,18 @@ function renderChk(){
  $('#fChk').innerHTML=fCheck.map((c,ix)=>`<div class="cli${c.d?' d':''}"><input type="checkbox" data-ci="${ix}" ${c.d?'checked':''} ${canWrite?'':'disabled'} aria-label="Gotovo"><span>${esc(c.t)}</span>${canWrite?`<button type="button" class="x" data-cx="${ix}" aria-label="Ukloni">×</button>`:''}</div>`).join('');
  $('#fChkIn').parentElement.classList.toggle('hide',!canWrite);
 }
+let armedCm=null,lastCms=[];
 async function renderCm(docs){
  if(!docs.length){$('#fCmList').innerHTML='<p class="empty">Još nema komentara.</p>';return}
- const ids=[...new Set(docs.map(d=>d.by).filter(Boolean))];
- let ps={};try{if(user&&ids.length)ps=await user.profiles(ids)}catch(e){}
  $('#fCmList').innerHTML='';
  for(const d of docs){
   const el=document.createElement('div');el.className='cm';
-  const b=document.createElement('b');b.textContent=(ps[d.by]&&ps[d.by].name)||'Član tima';
+  const b=document.createElement('b');b.textContent=nameOf(d.by)||'Član tima';
   const t=document.createElement('time');const dt=new Date(d.at||0);t.textContent=`${dt.getDate()}. ${dt.getMonth()+1}. ${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
-  const p=document.createElement('p');p.textContent=d.text;
-  el.append(b,t,p);$('#fCmList').append(el);
+  el.append(b,t);
+  if(canWrite&&(d.by===myId||window.__isAdmin)){const x=document.createElement('button');x.type='button';x.className='cmx'+(armedCm===d.id?' arm':'');x.dataset.cid=d.id;x.textContent=armedCm===d.id?'Sigurno obriši?':'Obriši';el.append(x)}
+  const p=document.createElement('p');p.append(richText(d.text,d.mentions));
+  el.append(p);$('#fCmList').append(el);
  }
 }
 function renderMedia(){
@@ -878,7 +971,7 @@ function renderMedia(){
  $('#fUpl').classList.toggle('hide',!canWrite||!assets);
  $('#fMediaW').classList.toggle('hide',!fMedia.length&&(!canWrite||!assets));
 }
-async function saveMedia(){if(editing&&col){try{await col.doc(editing).update({media:fMedia,updatedBy:myId,updatedAt:Date.now()})}catch(err){$('#fUp').textContent=errText(err)}}}
+async function saveMedia(){if(editing&&col){try{await U(col.doc(editing),'Videi').update({media:fMedia,updatedBy:myId,updatedAt:Date.now()})}catch(err){$('#fUp').textContent=errText(err)}}}
 async function openForm(it,date,focusDate,preset){
  if(!it&&!canWrite)return;
  editing=it?it.id:null;armed=false;
@@ -903,7 +996,7 @@ async function openForm(it,date,focusDate,preset){
  $('#fCmts').classList.toggle('hide',!it||!col);
  if(it&&col){
   $('#fCmList').innerHTML='<p class="empty">Učitavam…</p>';$('#fCmIn').parentElement.classList.toggle('hide',!canWrite);
-  try{cmUnsub=col.doc(it.id).collection('komentari').orderBy('at').limit(200).onSnapshot(s=>{if(editing===it.id)renderCm(s.docs.filter(d=>d.exists).map(d=>{const x=d.data()||{};return {text:String(x.text||''),by:x.by||null,at:Number(x.at)||0}}))},()=>{$('#fCmList').innerHTML='<p class="empty">Komentari se ne mogu učitati.</p>'})}catch(e){}
+  try{cmUnsub=col.doc(it.id).collection('komentari').orderBy('at').limit(200).onSnapshot(s=>{if(editing===it.id){syncRaw('stavke/'+it.id+'/komentari',s.docs);lastCms=s.docs.filter(d=>d.exists).map(d=>{const x=d.data()||{};return {id:d.id,text:String(x.text||''),by:x.by||null,at:Number(x.at)||0,mentions:Array.isArray(x.mentions)?x.mentions:[]}});renderCm(lastCms)}},()=>{$('#fCmList').innerHTML='<p class="empty">Komentari se ne mogu učitati.</p>'})}catch(e){}
  }
  $('#scrim').classList.remove('hide');
  if(focusDate)setTimeout(()=>$('#fDate').focus(),30);
@@ -952,9 +1045,15 @@ $('#fChk').addEventListener('click',e=>{const i=e.target.closest('[data-cx]');if
 $('#fCapCopy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#fCap').value);b.textContent='Kopirano'}catch(err){$('#fCap').select();b.textContent='Označeno, kopiraj'}setTimeout(()=>b.textContent='Kopiraj',1600)});
 const sendCm=async()=>{
  const v=$('#fCmIn').value.trim();if(!v||!editing||!col)return;
- try{await col.doc(editing).collection('komentari').doc().set({text:v,by:myId,at:Date.now()});$('#fCmIn').value=''}catch(err){$('#ferr').textContent=errText(err)}
+ const ments=mentionsIn($('#fCmIn'),v),it=items.find(i=>i.id===editing);
+ try{await U(col.doc(editing).collection('komentari').doc(),'Komentar').set({text:v,by:myId,at:Date.now(),mentions:ments});$('#fCmIn').value='';$('#fCmIn')._ment=new Set();
+  if(window.__notify)window.__notify(ments,'komentar',v,editing,it?it.title:'')}catch(err){$('#ferr').textContent=errText(err)}
 };
+$('#fCmList').addEventListener('click',async e=>{const x=e.target.closest('[data-cid]');if(!x||!editing||!col)return;const id=x.dataset.cid;
+ if(armedCm!==id){armedCm=id;renderCm(lastCms);return}
+ armedCm=null;try{await U(col.doc(editing).collection('komentari').doc(id),'Brisanje komentara').delete()}catch(err){$('#ferr').textContent=errText(err)}});
 $('#fCmAdd').addEventListener('click',sendCm);
+attachMention($('#fCmIn'),$('#cmPick'));
 $('#fRevFile').addEventListener('change',async e=>{
  const f=e.target.files[0];e.target.value='';if(!f)return;
  if(!assets){$('#fRevErr').textContent='Učitavanje datoteka još nije uključeno (Firebase Storage). Za sada stavi video na Google disk i zalijepi link iznad.';return}
@@ -1017,8 +1116,8 @@ $('#form').addEventListener('submit',async e=>{
  const rep=editing||!data.date?0:+$('#fRep').value;
  const btn=$('#fSave');btn.disabled=true;btn.textContent='Spremam…';
  try{
-  await (editing?col.doc(editing):col.doc()).set(data);
-  for(let w=1;w<rep;w++)await col.doc().set({...data,date:addDays(data.date,7*w),check:data.check.map(c=>({t:c.t,d:false})),media:[],verz:[]});
+  await U(editing?col.doc(editing):col.doc(),(editing?'Uređivanje: ':'Nova stavka: ')+data.title).set(data);
+  for(let w=1;w<rep;w++)await U(col.doc(),'Ponavljanje: '+data.title).set({...data,date:addDays(data.date,7*w),check:data.check.map(c=>({t:c.t,d:false})),media:[],verz:[]});
   if(data.date){sel=data.date;const d=parse(sel);ym=[d.getFullYear(),d.getMonth()]}
   closeForm();render();
  }catch(err){$('#ferr').textContent=errText(err)}
@@ -1027,7 +1126,7 @@ $('#form').addEventListener('submit',async e=>{
 $('#fDup').addEventListener('click',async()=>{
  if(!editing||!col)return;const {data}=formData();
  if(!data.title){$('#ferr').textContent='Upiši naslov.';return}
- try{const ref=col.doc();await ref.set({...data,title:data.title+' (kopija)',status:data.date?'Moramo snimiti':'Ideja',check:data.check.map(c=>({t:c.t,d:false})),media:[],verz:[]});
+ try{const ref=col.doc();await U(ref,'Kopija: '+data.title).set({...data,title:data.title+' (kopija)',status:data.date?'Moramo snimiti':'Ideja',check:data.check.map(c=>({t:c.t,d:false})),media:[],verz:[]});
   const it=norm(ref.id,{...data,title:data.title+' (kopija)',media:[],verz:[]});closeForm();openForm(it)}catch(err){$('#ferr').textContent=errText(err)}
 });
 $('#fDel').addEventListener('click',async()=>{
@@ -1035,7 +1134,7 @@ $('#fDel').addEventListener('click',async()=>{
  const b=$('#fDel');
  if(!armed){armed=true;b.classList.add('arm');b.textContent='Sigurno? Obriši';return}
  b.disabled=true;
- try{await col.doc(editing).delete();closeForm();render()}catch(err){$('#ferr').textContent=errText(err)}
+ try{const it0=items.find(i=>i.id===editing);await U(col.doc(editing),'Brisanje: '+(it0?it0.title:'stavka')).delete();closeForm();render()}catch(err){$('#ferr').textContent=errText(err)}
  b.disabled=false;
 });
 $('#fCancel').addEventListener('click',closeForm);
@@ -1065,7 +1164,7 @@ $('#lform').addEventListener('submit',async e=>{
  if(urls.length!==raw.length){$('#lerr').textContent='Jedan od linkova nije ispravan.';return}
  $('#lerr').textContent='';
  const note=$('#lNote').value.trim(),film=$('#lFilm').checked,t=Date.now();
- try{for(let k=0;k<urls.length;k++)await lcol.doc().set({date:sel,url:urls[k],note,film,done:false,at:t+k,addedBy:myId});
+ try{for(let k=0;k<urls.length;k++)await U(lcol.doc(),'Veo link').set({date:sel,url:urls[k],note,film,done:false,at:t+k,addedBy:myId});
   lUrls=[''];renderLUrls();$('#lNote').value='';$('#lFilm').checked=true}
  catch(err){$('#lerr').textContent=errText(err)}
 });
@@ -1073,17 +1172,17 @@ $('#llist').addEventListener('click',async e=>{
  const d=e.target.closest('[data-del]');if(!d||!lcol)return;
  const id=d.dataset.del;
  if(armedLink!==id){armedLink=id;renderMonth();return}
- armedLink=null;try{await lcol.doc(id).delete()}catch(err){$('#lerr').textContent=errText(err)}
+ armedLink=null;try{await U(lcol.doc(id),'Brisanje linka').delete()}catch(err){$('#lerr').textContent=errText(err)}
 });
 $('#llist').addEventListener('change',async e=>{
  const c=e.target.closest('[data-lid]');if(!c||!lcol)return;
- try{await lcol.doc(c.dataset.lid).update({done:c.checked})}catch(err){$('#lerr').textContent=errText(err)}
+ try{await U(lcol.doc(c.dataset.lid),'Kvačica linka').update({done:c.checked})}catch(err){$('#lerr').textContent=errText(err)}
 });
 $('#duties').addEventListener('change',async e=>{
  const c=e.target.closest('input[data-k]');if(!c)return;
  try{
-  if(c.dataset.k==='l'&&lcol)await lcol.doc(c.dataset.id).update({done:c.checked});
-  else if(col)await col.doc(c.dataset.id).update({status:c.checked?'Snimljeno':'Moramo snimiti',updatedBy:myId,updatedAt:Date.now()});
+  if(c.dataset.k==='l'&&lcol)await U(lcol.doc(c.dataset.id),'Kvačica linka').update({done:c.checked});
+  else if(col)await U(col.doc(c.dataset.id),'Kvačica snimanja').update({status:c.checked?'Snimljeno':'Moramo snimiti',updatedBy:myId,updatedAt:Date.now()});
  }catch(err){setMsg(errText(err));c.checked=!c.checked}
 });
 
@@ -1111,14 +1210,14 @@ $('#shScrim').addEventListener('click',e=>{if(e.target.id==='shScrim')$('#shScri
 /* ideas, flow */
 $('#qaForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!col||!canWrite)return;const t=$('#qaT').value.trim();if(!t)return;
- try{await col.doc().set({cat:$('#qaC').value,title:t,date:'',status:'Ideja',platforms:[],check:[],updatedBy:myId,updatedAt:Date.now()});$('#qaT').value=''}catch(err){setMsg(errText(err))}
+ try{await U(col.doc(),'Nova ideja').set({cat:$('#qaC').value,title:t,date:'',status:'Ideja',platforms:[],check:[],updatedBy:myId,updatedAt:Date.now()});$('#qaT').value=''}catch(err){setMsg(errText(err))}
 });
 $('#flow').addEventListener('click',async e=>{
  const o=e.target.closest('[data-open]');if(o){const it=items.find(i=>i.id===o.dataset.open);if(it)openForm(it);return}
  const b=e.target.closest('[data-mv]');if(!b||!col)return;
  const it=items.find(i=>i.id===b.dataset.id);if(!it)return;
  const ns=STATUS[STATUS.indexOf(it.status)+(+b.dataset.mv)];if(!ns)return;
- b.disabled=true;try{await col.doc(it.id).update({status:ns,updatedBy:myId,updatedAt:Date.now()})}catch(err){setMsg(errText(err))}
+ b.disabled=true;try{await U(col.doc(it.id),'Status: '+it.title).update({status:ns,updatedBy:myId,updatedAt:Date.now()})}catch(err){setMsg(errText(err))}
 });
 
 /* general */
@@ -1153,7 +1252,7 @@ $('#grid').addEventListener('drop',async e=>{
  const c=e.target.closest('.cell[data-d]');e.preventDefault();const id=dragId;dragId=null;
  for(const o of document.querySelectorAll('.cell.over'))o.classList.remove('over');
  if(!c||!id||!col)return;const it=items.find(i=>i.id===id);if(!it||it.date===c.dataset.d)return;
- try{await col.doc(id).update({date:c.dataset.d,updatedBy:myId,updatedAt:Date.now()});sel=c.dataset.d;render()}catch(err){setMsg(errText(err))}
+ try{await U(col.doc(id),'Premještanje: '+it.title).update({date:c.dataset.d,updatedBy:myId,updatedAt:Date.now()});sel=c.dataset.d;render()}catch(err){setMsg(errText(err))}
 });
 $('#grid').addEventListener('dragend',()=>{dragId=null;for(const o of document.querySelectorAll('.cell.over'))o.classList.remove('over')});
 const openById=e=>{
@@ -1215,21 +1314,105 @@ else{
   const fail=e=>{clearTimeout(T);if(e&&e.code==='permission-denied'){stopData();$('#pEmail').textContent=me?me.email:'';showAuth('aPending');return}setLive(false,'Veza prekinuta');setMsg('Veza je prekinuta. Osvježi aplikaciju.')};
   unsubs.push(col.onSnapshot({includeMetadataChanges:true},s=>{
    if(!s.metadata.fromCache){clearTimeout(T);setMsg('');setLive(true,'Uživo')}else if(!navigator.onLine)setLive(false,'Offline');
-   items=s.docs.filter(d=>d.exists).map(d=>norm(d.id,d.data()||{}));
+   syncRaw('stavke',s.docs);items=s.docs.filter(d=>d.exists).map(d=>norm(d.id,d.data()||{}));
    if(!s.metadata.fromCache&&!seeded){seeded=true;$('#seedBox').classList.toggle('hide',!(isAdmin&&s.empty&&SEED.length));$('#seedN').textContent=SEED.length}
    if(items.length)$('#seedBox').classList.add('hide');
    render();
   },fail));
-  unsubs.push(lcol.onSnapshot(s=>{links=s.docs.filter(d=>d.exists).map(d=>normL(d.id,d.data()||{}));render()},fail));
+  unsubs.push(lcol.onSnapshot(s=>{syncRaw('linkovi',s.docs);links=s.docs.filter(d=>d.exists).map(d=>normL(d.id,d.data()||{}));render()},fail));
   unsubs.push(fdb.collection('korisnici').onSnapshot(s=>{for(const d of s.docs)NM[d.id]=d.data()||{};if(!$('#teamScrim').classList.contains('hide'))renderTeam()},()=>{}));
+  startSocial();
   if(isAdmin)unsubs.push(fdb.collection('postavke').doc('tim').onSnapshot(d=>{const x=d.exists?d.data():null;teamEmails=((x&&x.emails)||[]).filter(v=>typeof v==='string');renderTeam()},()=>{}));
  };
+ let chatMsgs=[],notes=[],chatFirst=true,notesFirst=true,chatOpen=false;
+ const seenKey=()=>'fa_chatSeen_'+myId;
+ let chatSeen=0;
+ const fmtDay=ts=>{const d=new Date(ts);return `${DFULL[(d.getDay()+6)%7]}, ${d.getDate()}. ${MGEN[d.getMonth()]} ${d.getFullYear()}.`};
+ const hm=ts=>{const d=new Date(ts);return pad(d.getHours())+':'+pad(d.getMinutes())};
+ window.__notify=async(ments,where,text,itemId,itemTitle)=>{for(const to of ments){if(to===myId)continue;try{await fdb.collection('obavijesti').doc().set({to,from:myId,type:'mention',where,text:text.slice(0,300),itemId:itemId||'',itemTitle:itemTitle||'',at:Date.now(),read:false})}catch(e){}}};
+ function badge(){const unreadChat=chatMsgs.filter(m=>m.by!==myId&&m.at>chatSeen&&!m.deleted).length;const unreadN=notes.filter(n=>!n.read).length;
+  const cN=$('#chatN');cN.textContent=unreadChat;cN.classList.toggle('hide',!unreadChat);
+  const bN=$('#bellN');bN.textContent=unreadChat+unreadN;bN.classList.toggle('hide',!(unreadChat+unreadN))}
+ function markSeen(){chatSeen=Date.now();try{localStorage.setItem(seenKey(),String(chatSeen))}catch(e){}fdb.collection('korisnici').doc(myId).set({chatSeen},{merge:true}).catch(()=>{});badge()}
+ let armedMsg=null;
+ function renderChat(){
+  const list=$('#chatList'),atBottom=list.scrollHeight-list.scrollTop-list.clientHeight<80;list.innerHTML='';
+  if(!chatMsgs.length){const p=document.createElement('p');p.className='empty';p.textContent='Još nema poruka. Napiši prvu!';list.append(p)}
+  let lastDay='';
+  for(const m of chatMsgs){
+   const day=fmtDay(m.at);if(day!==lastDay){const sep=document.createElement('div');sep.className='dsep';const sp=document.createElement('span');sp.textContent=day;sep.append(sp);list.append(sep);lastDay=day}
+   const mine=m.by===myId,w=document.createElement('div');w.className='msg2'+(mine?' mine':'');
+   const meta=document.createElement('div');meta.className='mmeta';
+   const nm=document.createElement('span');nm.textContent=(mine?'Ti':(nameOf(m.by)||'Član tima'))+' · '+hm(m.at);meta.append(nm);
+   const bub=document.createElement('div');bub.className='bub'+(m.deleted?' del':'')+(!m.deleted&&m.mentions.includes(myId)?' tome':'');
+   if(m.deleted)bub.textContent='Poruka je obrisana'+(m.delAt?' ('+hm(m.delAt)+')':'');else bub.append(richText(m.text,m.mentions));
+   if(mine&&!m.deleted){const x=document.createElement('button');x.type='button';x.dataset.mid=m.id;x.className=armedMsg===m.id?'arm':'';x.textContent=armedMsg===m.id?'Sigurno obriši?':'Obriši';meta.append(x)}
+   w.append(meta,bub);list.append(w);
+  }
+  if(atBottom||chatFirst)list.scrollTop=list.scrollHeight;
+ }
+ function renderBell(){
+  const pnl=$('#bellPanel');pnl.innerHTML='';
+  const h1=document.createElement('h5');h1.textContent='Označili su te';pnl.append(h1);
+  const ns=notes.slice().sort((a,b)=>b.at-a.at).slice(0,30);
+  if(!ns.length){const p=document.createElement('p');p.className='empty';p.style.margin='0 8px 8px';p.textContent='Nema oznaka.';pnl.append(p)}
+  for(const n of ns){const b=document.createElement('button');b.type='button';b.className='nt ment'+(n.read?'':' unread');
+   const t=document.createElement('b');t.textContent=`${nameOf(n.from)||'Član tima'} te označio/la ${n.where==='chat'?'u chatu':'u komentaru'}${n.itemTitle?' · '+n.itemTitle:''}`;
+   const sp=document.createElement('span');sp.textContent=n.text;const sm=document.createElement('small');sm.textContent=fmtDay(n.at)+' '+hm(n.at);
+   b.append(t,sp,sm);b.addEventListener('click',()=>{fdb.collection('obavijesti').doc(n.id).update({read:true}).catch(()=>{});pnl.classList.add('hide');
+    if(n.where==='chat')openChat();else{const it=items.find(i=>i.id===n.itemId);if(it)openForm(it)}});pnl.append(b)}
+  const h2=document.createElement('h5');h2.textContent='Nove poruke u chatu';pnl.append(h2);
+  const un=chatMsgs.filter(m=>m.by!==myId&&m.at>chatSeen&&!m.deleted).slice(-15).reverse();
+  if(!un.length){const p=document.createElement('p');p.className='empty';p.style.margin='0 8px 8px';p.textContent='Sve pročitano.';pnl.append(p)}
+  for(const m of un){const b=document.createElement('button');b.type='button';b.className='nt unread';const t=document.createElement('b');t.textContent=nameOf(m.by)||'Član tima';const sp=document.createElement('span');sp.textContent=m.text;const sm=document.createElement('small');sm.textContent=fmtDay(m.at)+' '+hm(m.at);b.append(t,sp,sm);b.addEventListener('click',()=>{pnl.classList.add('hide');openChat()});pnl.append(b)}
+ }
+ function openChat(){chatOpen=true;$('#chat').classList.remove('hide');chatFirst=true;renderChat();chatFirst=false;markSeen();if(window.innerWidth>700)$('#chatIn').focus()}
+ function closeChat(){chatOpen=false;$('#chat').classList.add('hide')}
+ $('#chatFab').addEventListener('click',()=>chatOpen?closeChat():openChat());
+ $('#chatClose').addEventListener('click',closeChat);
+ $('#undoBtn2').addEventListener('click',()=>$('#undoBtn').click());
+ $('#undoBtn3').addEventListener('click',()=>$('#undoBtn').click());
+ $('#bellBtn').addEventListener('click',e=>{e.stopPropagation();const pnl=$('#bellPanel');if(pnl.classList.contains('hide')){renderBell();pnl.classList.remove('hide');
+  for(const n of notes)if(!n.read)fdb.collection('obavijesti').doc(n.id).update({read:true}).catch(()=>{})}else pnl.classList.add('hide')});
+ document.addEventListener('click',e=>{if(!e.target.closest('.bellwrap'))$('#bellPanel').classList.add('hide')});
+ const cp=document.createElement('div');cp.className='mpick hide';$('#chatForm').append(cp);attachMention($('#chatIn'),cp);
+ $('#chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&window.innerWidth>700&&cp.classList.contains('hide')){e.preventDefault();$('#chatForm').requestSubmit()}});
+ $('#chatForm').addEventListener('submit',async e=>{e.preventDefault();const v=$('#chatIn').value.trim();if(!v)return;const ments=mentionsIn($('#chatIn'),v);
+  $('#chatIn').value='';$('#chatIn')._ment=new Set();
+  try{await U(fdb.collection('chat').doc(),'Poruka u chatu',true).set({text:v,by:myId,at:Date.now(),mentions:ments,deleted:false});window.__notify(ments,'chat',v)}catch(err){$('#chatIn').value=v;toast('Poruka nije poslana',errText(err),'')}});
+ $('#chatList').addEventListener('click',async e=>{const x=e.target.closest('[data-mid]');if(!x)return;const id=x.dataset.mid;
+  if(armedMsg!==id){armedMsg=id;renderChat();return}
+  armedMsg=null;try{await U(fdb.collection('chat').doc(id),'Brisanje poruke').update({deleted:true,text:'',mentions:[],delAt:Date.now()})}catch(err){toast('Brisanje nije uspjelo',errText(err),'')}});
+ function startSocial(){
+  chatFirst=true;notesFirst=true;try{chatSeen=Number(localStorage.getItem(seenKey()))||0}catch(e){chatSeen=0}
+  if(NM[myId]&&NM[myId].chatSeen>chatSeen)chatSeen=NM[myId].chatSeen;
+  $('#chatFab').classList.remove('hide');
+  unsubs.push(fdb.collection('chat').orderBy('at','desc').limit(300).onSnapshot(s=>{
+   syncRaw('chat',s.docs);
+   const fresh=chatFirst?[]:s.docChanges().filter(c=>c.type==='added').map(c=>c.doc);
+   chatMsgs=s.docs.filter(d=>d.exists).map(d=>{const x=d.data()||{};return {id:d.id,text:String(x.text||''),by:x.by||null,at:Number(x.at)||0,mentions:Array.isArray(x.mentions)?x.mentions:[],deleted:!!x.deleted,delAt:Number(x.delAt)||0}}).sort((a,b)=>a.at-b.at);
+   for(const d of fresh){const x=d.data()||{};if(x.by===myId||x.deleted)continue;const tome=Array.isArray(x.mentions)&&x.mentions.includes(myId);
+    if(!chatOpen&&!tome)toast((nameOf(x.by)||'Član tima')+' u chatu',String(x.text||''),'',openChat)}
+   if(chatOpen){renderChat();const lt=chatMsgs.length?chatMsgs[chatMsgs.length-1].at:0;if(lt>chatSeen)markSeen()}
+   chatFirst=false;badge();
+  },()=>{}));
+  unsubs.push(fdb.collection('obavijesti').where('to','==',myId).onSnapshot(s=>{
+   const fresh=notesFirst?[]:s.docChanges().filter(c=>c.type==='added').map(c=>c.doc);
+   notes=s.docs.filter(d=>d.exists).map(d=>{const x=d.data()||{};return {id:d.id,from:x.from,where:x.where,text:String(x.text||''),itemId:x.itemId||'',itemTitle:String(x.itemTitle||''),at:Number(x.at)||0,read:!!x.read}});
+   for(const d of fresh){const x=d.data()||{};const it=items.find(i=>i.id===x.itemId);
+    toast(`${nameOf(x.from)||'Član tima'} te označio/la ${x.where==='chat'?'u chatu':'u komentaru'}`,String(x.text||''),'ment',()=>{fdb.collection('obavijesti').doc(d.id).update({read:true}).catch(()=>{});if(x.where==='chat')openChat();else if(it)openForm(it)})}
+   notesFirst=false;badge();
+  },()=>{}));
+ }
+ $('#undoBtn').addEventListener('click',async()=>{const op=undoStack.pop();updUndo();if(!op)return;
+  try{if(op.prev===null&&op.soft)await op.ref.update({deleted:true,text:'',mentions:[],delAt:Date.now()});else if(op.prev===null)await op.ref.delete();else await op.ref.set(op.prev);toast('Vraćeno','Poništeno: '+op.label,'')}
+  catch(err){undoStack.push(op);updUndo();toast('Nije vraćeno',errText(err),'')}});
  const handle=async u=>{
-  if(!u){me=null;stopData();showAuth('aLogin');$('#meName').textContent='';return}
+  if(!u){me=null;undoStack.length=0;updUndo();stopData();showAuth('aLogin');$('#meName').textContent='';$('#chatFab').classList.add('hide');$('#chat').classList.add('hide');undoStack.length=0;updUndo();return}
   if(!u.emailVerified){$('#vEmail').textContent=u.email;showAuth('aVerify');return}
   try{await Promise.race([u.getIdToken(true),new Promise(r=>setTimeout(r,5000))])}catch(e){}
   me={uid:u.uid,email:(u.email||'').toLowerCase(),name:u.displayName||''};
-  isAdmin=!!adminEmail&&me.email===adminEmail;
+  isAdmin=!!adminEmail&&me.email===adminEmail;window.__isAdmin=isAdmin;undoStack.length=0;updUndo();
   myId=u.uid;canWrite=true;
   $('#meName').textContent=me.name||me.email;$('#teamBtn').classList.toggle('hide',!isAdmin);
   fdb.collection('korisnici').doc(u.uid).set({name:me.name||me.email.split('@')[0],email:me.email},{merge:true}).catch(()=>{});

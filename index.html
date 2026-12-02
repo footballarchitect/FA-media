@@ -107,7 +107,8 @@ h3{font:700 20px/1.15 Montserrat,sans-serif;margin:0}
 .cell:not(.pad):not(.before):hover{background:#fafafa}
 .cell.sel{box-shadow:inset 0 0 0 2.5px var(--pink)}
 .cell.film{box-shadow:inset 0 0 0 3px var(--film)}
-.cell.film.sel{box-shadow:inset 0 0 0 3px var(--film),inset 0 0 0 5.5px var(--pink)}
+.cell.film.sel{box-shadow:inset 0 0 0 3.5px var(--film);background:#fff6ef}
+.fFilm #fRev,.fFilm .statF{display:none!important}
 .cell.over{background:var(--pinkSoft)}
 .dn{font-weight:700;font-size:14px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%}
 .today .dn{background:var(--pink);color:#fff}
@@ -492,7 +493,7 @@ details.more2 .f{margin-top:4px}
    <label>Od<input type="time" id="fTime" step="300"></label>
    <label>Do<input type="time" id="fEnd" step="300"></label>
    <label id="fRepW">Ponavljanje<select id="fRep"><option value="0">Ne ponavljaj</option><option value="4">Svaki tjedan, 4 tjedna</option><option value="8">Svaki tjedan, 8 tjedana</option><option value="12">Svaki tjedan, 12 tjedana</option></select></label>
-   <label>Status<select id="fStat"></select></label>
+   <label class="statF">Status<select id="fStat"></select></label>
    <div class="fl w">Platforme<div class="plats" id="fPlats"></div></div>
    <label>Zadužen<input id="fWho" maxlength="60" placeholder="Ime" list="whoList"></label>
    <label>Lokacija<input id="fPlace" maxlength="80" placeholder="Teren, dvorana…"></label>
@@ -941,7 +942,7 @@ function renderRefs(){
  });
  $('#fRefAdd').classList.toggle('hide',!canWrite||fRefs.length>=20);
 }
-function updPrev(){const p=$('#fPrev');p.textContent=$('#fTitle').value.trim()||'Ovako će izgledati naslov';p.style.background=CATS[fCat].c;p.style.color=fColor||CATS[fCat].t}
+function updPrev(){document.body.classList.toggle('fFilm',fCat==='snimanje');const p=$('#fPrev');p.textContent=$('#fTitle').value.trim()||'Ovako će izgledati naslov';p.style.background=CATS[fCat].c;p.style.color=fColor||CATS[fCat].t}
 function renderChk(){
  $('#fChk').innerHTML=fCheck.map((c,ix)=>`<div class="cli${c.d?' d':''}"><input type="checkbox" data-ci="${ix}" ${c.d?'checked':''} ${canWrite?'':'disabled'} aria-label="Gotovo"><span>${esc(c.t)}</span>${canWrite?`<button type="button" class="x" data-cx="${ix}" aria-label="Ukloni">×</button>`:''}</div>`).join('');
  $('#fChkIn').parentElement.classList.toggle('hide',!canWrite);

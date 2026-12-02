@@ -105,13 +105,13 @@ h3{font:700 20px/1.15 Montserrat,sans-serif;margin:0}
 .cell.before{opacity:.35;cursor:default}
 .cell.hol{background:#fff8f9}
 .cell:not(.pad):not(.before):hover{background:#fafafa}
-.cell.sel{box-shadow:inset 0 0 0 2.5px var(--pink)}
+.cell.sel{box-shadow:inset 0 0 0 2.5px var(--black)}
 .cell.film{box-shadow:inset 0 0 0 3px var(--film)}
 .cell.film.sel{box-shadow:inset 0 0 0 3.5px var(--film);background:#fff6ef}
 .fFilm #fRev,.fFilm .statF{display:none!important}
 .cell.over{background:var(--pinkSoft)}
 .dn{font-weight:700;font-size:14px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%}
-.today .dn{background:var(--pink);color:#fff}
+.today .dn{background:var(--black);color:#fff}
 .flag{position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;color:var(--pink);font-family:Montserrat,sans-serif}
 .holn{font-size:11px;font-weight:700;color:var(--pink);line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chips{display:flex;flex-direction:column;gap:3px}
@@ -1307,7 +1307,6 @@ if(!fbOk){showAuth('aSetup');setLive(false,'Nije povezano')}
 else{
  firebase.initializeApp(CFG.firebase);
  const auth=firebase.auth();auth.languageCode='hr';
- try{auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{})}catch(e){}
  const fdb=firebase.firestore();
  let st=null;try{if(CFG.storage)st=firebase.storage()}catch(e){st=null}
  const adminEmail=String(CFG.adminEmail||'').toLowerCase().trim();
@@ -1480,9 +1479,14 @@ else{
  };
  showAuth('aLoad');
  let authSeen=false;
- setTimeout(()=>{if(!authSeen)$('#aSlow').classList.remove('hide')},8000);
- $('#aReload').addEventListener('click',()=>location.reload());
- auth.onAuthStateChanged(u=>{authSeen=true;handle(u)});
+ setTimeout(()=>{if(authSeen)return;let tried=false;try{tried=!!sessionStorage.getItem('fa_rl')}catch(e){}
+  if(!tried){try{sessionStorage.setItem('fa_rl','1')}catch(e){}location.reload();return}
+  $('#aSlow').classList.remove('hide')},6000);
+ $('#aReload').addEventListener('click',async()=>{try{sessionStorage.removeItem('fa_rl')}catch(e){}
+  try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}
+  try{const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}catch(e){}
+  location.reload()});
+ auth.onAuthStateChanged(u=>{authSeen=true;try{sessionStorage.removeItem('fa_rl')}catch(e){}handle(u)});
  $('#aLogin').addEventListener('submit',async e=>{e.preventDefault();try{await auth.signInWithEmailAndPassword($('#lgEmail').value.trim(),$('#lgPass').value)}catch(err){aErr(err)}});
  $('#aReg').addEventListener('submit',async e=>{e.preventDefault();
   try{const c=await auth.createUserWithEmailAndPassword($('#rgEmail').value.trim(),$('#rgPass').value);

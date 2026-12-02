@@ -63,6 +63,7 @@ h3{font:700 20px/1.15 Montserrat,sans-serif;margin:0}
 .tile .step{font-size:11.5px;font-weight:700;color:var(--mute);margin-bottom:4px}
 .tile[aria-pressed=true] .tx,.tile[aria-pressed=true] .step{color:#fff}
 .tile[aria-pressed=true]{background:var(--black);color:#fff;border-color:var(--black)}
+.tile[data-ring]{border-color:var(--black);box-shadow:inset 0 0 0 1.5px var(--black)}
 .tile[aria-pressed=true] .th{color:#ccc}
 .tlist{margin-top:12px}
 .tlist .icards .card{margin:0}
@@ -105,6 +106,8 @@ h3{font:700 20px/1.15 Montserrat,sans-serif;margin:0}
 .cell.hol{background:#fff8f9}
 .cell:not(.pad):not(.before):hover{background:#fafafa}
 .cell.sel{box-shadow:inset 0 0 0 2.5px var(--pink)}
+.cell.film{box-shadow:inset 0 0 0 3px var(--film)}
+.cell.film.sel{box-shadow:inset 0 0 0 3px var(--film),inset 0 0 0 5.5px var(--pink)}
 .cell.over{background:var(--pinkSoft)}
 .dn{font-weight:700;font-size:14px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%}
 .today .dn{background:var(--pink);color:#fff}
@@ -371,6 +374,7 @@ details.more2 .f{margin-top:4px}
 }
 @media (max-width:600px){.f{grid-template-columns:1fr}.cats{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:no-preference){.cell{transition:background .15s}}
+.tlink{color:inherit;text-decoration:underline;word-break:break-all;font-weight:600}
 </style>
 </head>
 <body>
@@ -650,7 +654,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const pad=n=>String(n).padStart(2,'0');
 const iso=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
 const isoD=d=>iso(d.getFullYear(),d.getMonth(),d.getDate());
-const TODAY=isoD(new Date());
+let TODAY=isoD(new Date());
 const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return isoD(d)};
 const fmtLong=s=>{const d=parse(s);return `${DFULL[(d.getDay()+6)%7]}, ${d.getDate()}. ${MGEN[d.getMonth()]}`};
@@ -666,7 +670,7 @@ const isDone=i=>['Snimljeno','Editirano','Odobreno','Objavljeno'].includes(i.sta
 const lastV=i=>i.verz.length?i.verz[i.verz.length-1]:null;
 const isLate=i=>i.date&&i.date<TODAY&&i.status!=='Objavljeno'&&!(i.cat==='snimanje'&&isDone(i));
 
-let items=[],links=[],view='mjesec',filter='sve',sel=TODAY<START?START:TODAY,weekOff=0;
+let items=[],links=[],view='mjesec',filter='sve',sel=TODAY,weekOff=0;
 let ym=[parse(sel).getFullYear(),parse(sel).getMonth()];
 const CFG=window.FA_CONFIG||{};const MAXMB=Number(CFG.maxMB)||100;const NM={};
 const nameOf=id=>(NM[id]&&NM[id].name)||'';
@@ -696,11 +700,14 @@ function attachMention(el,picker){
   picker.classList.remove('hide')};
  el.addEventListener('input',show);el.addEventListener('click',show);el.addEventListener('blur',()=>setTimeout(close,150));
 }
+function linkify(frag,t){const re=/(https?:\/\/[^\s<]+|www\.[^\s<]+)/gi;let last=0,m;
+ while((m=re.exec(t))){let u=m[0].replace(/[.,;:!?)\]]+$/,'');frag.append(t.slice(last,m.index));const a=document.createElement('a');a.href=/^http/i.test(u)?u:'https://'+u;a.target='_blank';a.rel='noopener';a.className='tlink';a.textContent=u;a.onclick=e=>e.stopPropagation();frag.append(a);last=m.index+u.length;re.lastIndex=last}
+ frag.append(t.slice(last))}
 function richText(text,ments){const frag=document.createDocumentFragment();const names=(ments||[]).map(id=>NM[id]&&NM[id].name).filter(Boolean).sort((a,b)=>b.length-a.length);
- if(!names.length){frag.append(text);return frag}
+ if(!names.length){linkify(frag,text);return frag}
  const re=new RegExp('@('+names.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','g');let last=0,m;
- while((m=re.exec(text))){frag.append(text.slice(last,m.index));const sp=document.createElement('span');sp.className='mention';sp.textContent=m[0];frag.append(sp);last=m.index+m[0].length}
- frag.append(text.slice(last));return frag}
+ while((m=re.exec(text))){linkify(frag,text.slice(last,m.index));const sp=document.createElement('span');sp.className='mention';sp.textContent=m[0];frag.append(sp);last=m.index+m[0].length}
+ linkify(frag,text.slice(last));return frag}
 let canWrite=true,col=null,lcol=null,user=null,myId=null,editing=null,armed=false,fCat='snimanje',fColor='',fCheck=[],armedLink=null,cmUnsub=null,dragId=null,assets=null,fMedia=[],armedMedia=null,uploading=0;
 
 $('#fStat').innerHTML=STATUS.map(s=>`<option>${s}</option>`).join('');
@@ -766,8 +773,8 @@ function renderMonth(){
  let h=DOW.map(d=>`<div class="dow">${d}</div>`).join('');
  for(let i=0;i<off;i++)h+='<div class="cell pad"></div>';
  for(let d=1;d<=n;d++){
-  const k=iso(y,m,d),list=map[k]||[],ll=(lmap[k]||[]).length,before=k<START,hol=HOL[k];
-  h+=`<div class="cell${before?' before':''}${k===sel?' sel':''}${k===TODAY?' today':''}${hol?' hol':''}" ${before?'':`data-d="${k}" role="button" tabindex="0"`} aria-label="${d}. ${MGEN[m]}${hol?', '+hol:''}: ${list.length} stavki, ${ll} ${plLink(ll)}"><span class="dn">${d}</span>${k===START?'<span class="flag">START</span>':''}${hol?`<span class="holn">${hol}</span>`:''}<span class="chips">${list.slice(0,3).map(i=>`<span class="chip${i.status==='Objavljeno'?' done':''}" draggable="${canWrite}" data-id="${esc(i.id)}" style="${style(i)}">${i.time?esc(i.time)+' ':''}${esc(i.title)}</span>`).join('')}</span>${list.length>3?`<span class="more">+${list.length-3} još</span>`:''}${ll?`<span class="lk">${ll} ${plLink(ll)}</span>`:''}<span class="dots">${list.slice(0,5).map(i=>`<i style="background:${CATS[i.cat].c}"></i>`).join('')}${ll?'<i class="l"></i>':''}</span></div>`;
+  const k=iso(y,m,d),list=map[k]||[],ll=(lmap[k]||[]).length,before=k<START&&k!==TODAY,hol=HOL[k];
+  h+=`<div class="cell${before?' before':''}${k===sel?' sel':''}${k===TODAY?' today':''}${hol?' hol':''}${list.some(i=>i.cat==='snimanje')?' film':''}" style="--film:${CATS.snimanje.c}" ${before?'':`data-d="${k}" role="button" tabindex="0"`} aria-label="${d}. ${MGEN[m]}${hol?', '+hol:''}: ${list.length} stavki${list.some(i=>i.cat==='snimanje')?', snimanje':''}, ${ll} ${plLink(ll)}"><span class="dn">${d}</span>${k===START?'<span class="flag">START</span>':''}${hol?`<span class="holn">${hol}</span>`:''}<span class="chips">${list.slice(0,3).map(i=>`<span class="chip${i.status==='Objavljeno'?' done':''}" draggable="${canWrite}" data-id="${esc(i.id)}" style="${style(i)}">${i.time?esc(i.time)+' ':''}${esc(i.title)}</span>`).join('')}</span>${list.length>3?`<span class="more">+${list.length-3} još</span>`:''}${ll?`<span class="lk">${ll} ${plLink(ll)}</span>`:''}<span class="dots">${list.slice(0,5).map(i=>`<i style="background:${CATS[i.cat].c}"></i>`).join('')}${ll?'<i class="l"></i>':''}</span></div>`;
  }
  const tail=(7-(off+n)%7)%7;
  for(let i=0;i<tail;i++)h+='<div class="cell pad"></div>';
@@ -841,7 +848,7 @@ let selTile=null;
 function renderTiles(){
  const all=items.filter(i=>filter==='sve'||i.cat===filter);
  $('#tiles').innerHTML=STATUS.map(st=>{const l=all.filter(i=>i.status===st),late=l.filter(isLate).length,wait=l.filter(i=>lastV(i)&&lastV(i).state==='ceka').length;
-  return `<button class="tile" data-s="${st}" aria-pressed="${selTile===st}"><span class="tn">${l.length}</span><span class="tl2">${st}</span><span class="th">${SHINT[st]}</span>${wait?`<span class="tx p">${wait} čeka odobrenje</span>`:''}${late&&st!=='Ideja'?`<span class="tx">${late} kasni</span>`:''}</button>`}).join('');
+  return `<button class="tile" data-s="${st}" aria-pressed="${selTile===st}"${!selTile&&st==='Ideja'?' data-ring':''}><span class="tn">${l.length}</span><span class="tl2">${st}</span><span class="th">${SHINT[st]}</span>${wait?`<span class="tx p">${wait} čeka odobrenje</span>`:''}${late&&st!=='Ideja'?`<span class="tx">${late} kasni</span>`:''}</button>`}).join('');
  const tl=$('#tileList');
  if(!selTile){tl.innerHTML='';return}
  const l=all.filter(i=>i.status===selTile).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.time||'').localeCompare(b.time||''));
@@ -1234,7 +1241,11 @@ $('#prev').addEventListener('click',()=>shift(-1));
 $('#next').addEventListener('click',()=>shift(1));
 $('#wPrev').addEventListener('click',()=>{weekOff--;renderWeek()});
 $('#wNext').addEventListener('click',()=>{weekOff++;renderWeek()});
-$('#tod').addEventListener('click',()=>{sel=TODAY<START?START:TODAY;const d=parse(sel);ym=[d.getFullYear(),d.getMonth()];weekOff=0;render()});
+function goToday(){TODAY=isoD(new Date());sel=TODAY;const d=parse(sel);ym=[d.getFullYear(),d.getMonth()];weekOff=0}
+$('#tod').addEventListener('click',()=>{goToday();render()});
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();return}
+ if(hiddenAt&&Date.now()-hiddenAt>=20*60*1000){goToday();selTile=null;try{render()}catch(e){}window.scrollTo(0,0)}hiddenAt=0});
 $('#views').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;render()}});
 $('#legend').addEventListener('click',e=>{const b=e.target.closest('button');if(b){filter=b.dataset.f;render()}});
 for(const id of ['#q','#qWho','#qPlat','#qHide'])$(id).addEventListener('input',renderList);

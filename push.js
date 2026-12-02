@@ -95,13 +95,3 @@ exports.mentionPush = fn().firestore.document('obavijesti/{id}').onCreate(async 
   const url = APP_URL + (n.where === 'chat' ? '?open=chat' : '?open=item&id=' + encodeURIComponent(n.itemId || ''));
   await sendTo(n.to, { title: '@ ' + name + ' te označio/la ' + where, body: short(n.text, 160), tag: 'fa-ment-' + ctx.params.id, badge, url, kind: 'mention' });
 });
-
-// 4) Brojač prostora za videe i slike (da trošak ostane ispod 5 € mjesečno)
-const BUCKET = 'football-architect-media.firebasestorage.app';
-const kvota = db.doc('postavke/kvota');
-exports.mediaAdded = fn().storage.bucket(BUCKET).object().onFinalize(async o => {
-  await kvota.set({ bytes: admin.firestore.FieldValue.increment(Number(o.size) || 0), files: admin.firestore.FieldValue.increment(1) }, { merge: true });
-});
-exports.mediaDeleted = fn().storage.bucket(BUCKET).object().onDelete(async o => {
-  await kvota.set({ bytes: admin.firestore.FieldValue.increment(-(Number(o.size) || 0)), files: admin.firestore.FieldValue.increment(-1) }, { merge: true });
-});

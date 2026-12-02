@@ -29,7 +29,7 @@ service cloud.firestore {
       allow read: if member();
     }
     match /postavke/kvota {
-      allow read: if member();
+      allow read, write: if member();
     }
     match /pushInit/{id} {
       allow create: if member() && request.resource.data.by == request.auth.uid;

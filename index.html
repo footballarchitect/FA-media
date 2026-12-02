@@ -1316,8 +1316,11 @@ else{
  if(st)assets={
   upload:async f=>{const LIM=(Number(CFG.storageLimitGB)||20)*1073741824;let used=0;try{const k=await fdb.collection('postavke').doc('kvota').get();used=k.exists?Number(k.data().bytes)||0:0}catch(e){}
    if(used+f.size>=LIM)throw new Error(`Prostor za videe je pun (${Math.round(used/1073741824*10)/10} od ${CFG.storageLimitGB||20} GB). Tako trošak ostaje ispod 5 € mjesečno. Obriši stare videe ili pošalji link.`);
-   const clean=f.name.replace(/[^A-Za-z0-9._-]/g,'_').slice(-80);const path=`mediji/${Date.now()}_${Math.random().toString(36).slice(2,8)}_${clean}`;const ref=st.ref(path);await ref.put(f,{contentType:f.type||'application/octet-stream'});return {id:path,url:await ref.getDownloadURL(),contentType:f.type,sizeBytes:f.size}},
-  delete:async id=>{await st.ref(id).delete()}};
+   const clean=f.name.replace(/[^A-Za-z0-9._-]/g,'_').slice(-80);const path=`mediji/${Date.now()}_${Math.random().toString(36).slice(2,8)}_${clean}`;const ref=st.ref(path);await ref.put(f,{contentType:f.type||'application/octet-stream'});
+   try{await fdb.collection('postavke').doc('kvota').set({bytes:firebase.firestore.FieldValue.increment(f.size),files:firebase.firestore.FieldValue.increment(1)},{merge:true})}catch(e){}
+   return {id:path,url:await ref.getDownloadURL(),contentType:f.type,sizeBytes:f.size}},
+  delete:async id=>{const r=st.ref(id);let sz=0;try{sz=Number((await r.getMetadata()).size)||0}catch(e){}await r.delete();
+   if(sz)try{await fdb.collection('postavke').doc('kvota').set({bytes:firebase.firestore.FieldValue.increment(-sz),files:firebase.firestore.FieldValue.increment(-1)},{merge:true})}catch(e){}}};
  $('#maxHint').textContent=`Do ${MAXMB} MB po datoteci.`;
  const stopData=()=>{clearTimeout(T);for(const u of unsubs)try{u()}catch(e){}unsubs=[];col=null;lcol=null;items=[];links=[];render()};
  function renderTeam(){

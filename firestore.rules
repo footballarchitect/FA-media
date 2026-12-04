@@ -28,6 +28,10 @@ service cloud.firestore {
     match /postavke/push {
       allow read: if member();
     }
+    match /postavke/statusi {
+      allow read: if member();
+      allow write: if isAdmin();
+    }
     match /postavke/kvota {
       allow read, write: if member();
     }
